@@ -1,0 +1,3 @@
+**Project Summary** 
+
+This project tracks information across the dairy production chain. The main stages monitored include farms producing raw milk; factories that process raw milk into products and transport them to markets or laboratories; and markets that package and sell dairy products to customers. By recording key indicators, such as the immunization history of livestock on farms, milk sterilization method in factories, and cleanliness of markets, this system enables users to efficiently identify the problem source when quality issues are detected, thereby promoting standardized dairy production. 
