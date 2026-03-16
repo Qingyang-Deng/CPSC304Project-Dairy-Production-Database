@@ -60,16 +60,30 @@
 
     <br><hr><br> <!-- ========================================================================= -->
 
-    <h2>Update Name in DemoTable</h2>
+    <h2>Update the Order Table</h2>
     <p>The values are case sensitive and if you enter in the wrong case, the update statement will not do anything.</p>
-    <form id="updataNameDemotable">
+    <p>Choose a attribute to update: </p>
+    <select id="attributeToUpdate">
+        <option value="orderStatus"> OrderStatus </option>
+        <option value="amountDue"> AmountDue </option>
+        <option value="customerIDOrder"> CustomerID </option>
+        <option value="dairyProductSatisScore"> DairyPorductSatisfactoryScore </option>
+        <option value="businessNumberOrder"> MarketBusinessNumber </option>
+    </select>
+    <br>
+    <div id="showUpdateForm"></div>
+    <br>
+    <!-- A placeholder to display messages related to the update operation. -->
+    <div id="updateNameResultMsg"></div>
+
+    <!-- <form id="updataNameDemotable">
         Old Name: <input type="text" id="updateOldName" placeholder="Enter Old Name" required> <br><br>
         New Name: <input type="text" id="updateNewName" placeholder="Enter New Name" maxlength="20"> <br><br>
 
         <button type="submit"> update </button> <br>
-    </form>
+    </form> -->
     <!-- A placeholder to display messages related to the update operation. -->
-    <div id="updateNameResultMsg"></div>
+    <!-- <div id="updateNameResultMsg"></div>  -->
 
     <br><hr><br> <!-- ========================================================================= -->
 
