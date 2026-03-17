@@ -106,19 +106,13 @@
     <h2>Join the tables LabContact and LabLocation</h2>
     <div id="jointTableDisplay"></div>
     <br>
-    <div id="jointConditionsDisplay"></div>
-    <br>
     <p>Choose one attribute from table LabContact</p>
     <select id="lab1ContactAttrs">
         <option value="instituteLab1"> Institute </option>
         <option value="responsiblePersonLab1"> ResponsiblePearson </option> 
         <option value="email"> Email </option>
     </select>
-    <p>Choose one condition</p>
-    <select id="joinCondition">
-        <option value="equal"> = </option>
-        <option value="notEqual"> != </option> 
-    </select>
+    <p>=</p>
     <p>Choose one attribute from table LabLocation</p>
     <select id="lab2LocationAttrs">
         <option value="labLocation"> LabLocation </option>
@@ -126,12 +120,7 @@
         <option value="instituteLab2"> Institute </option>
         <option value="responsiblePersonLab2"> ResponsiblePearson </option> 
     </select>
-    <p>Add more conditions</p>
-    <button id="joinAnd"> AND </button>
-    <button id="joinOr"> OR </button>
-    <br> <br>
     <button id="submitJoin"> Submit </button>
-    <button id="resetJoin"> Reset </button>
 
     <br><hr><br> <!-- ========================================================================= -->
 
