@@ -136,6 +136,36 @@ async function updateNameDemotable(event) {
     }
 }
 
+// Update the order form
+async function updateOrderTable(event) {
+
+}
+
+// Show the form for users to specify what values to update
+function showUpdateForm(event) {
+
+}
+
+// Project the selected attributes onto the Market table
+async function projectMarketTable(event) {
+
+}
+
+// Join the Lab1 and Lab2 tables
+async function joinTables(event) {
+
+}
+
+// Show cattle with avg yield above overall avg 
+async function showHighestAvgCattle() {
+
+}
+
+// Show brands that offer every type of dairy product
+async function showBrandsAllDairy() {
+    
+}
+
 // Counts rows in the demotable.
 // Modify the function accordingly if using different aggregate functions or procedures.
 async function countDemotable() {
@@ -165,6 +195,13 @@ window.onload = function() {
     document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
     document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
     document.getElementById("countDemotable").addEventListener("click", countDemotable);
+
+    document.getElementById("attributeToUpdate").addEventListener("change", showUpdateForm);
+    document.getElementById("submitProjection").addEventListener("click", projectMarketTable);
+    document.getElementById("submitJoin").addEventListener("click", joinTables);
+    document.getElementById("showHighestCattleYield").addEventListener("click", showHighestAvgCattle);
+    document.getElementById("showBrandsAllType").addEventListener("click", showBrandsAllDairy);
+
 };
 
 // General function to refresh the displayed table data. 
