@@ -62,16 +62,32 @@
 
     <h2>Update the Order Table</h2>
     <p>The values are case sensitive and if you enter in the wrong case, the update statement will not do anything.</p>
-    <p>Choose a attribute to update: </p>
-    <select id="attributeToUpdate">
-        <option value="orderStatus"> OrderStatus </option>
-        <option value="amountDue"> AmountDue </option>
-        <option value="customerIDOrder"> CustomerID </option>
-        <option value="dairyProductSatisScore"> DairyPorductSatisfactoryScore </option>
-        <option value="businessNumberOrder"> MarketBusinessNumber </option>
-    </select>
     <br>
-    <div id="showUpdateForm"></div>
+    <p>Tuple to Update: </p>
+    <form id="tupleToUpdate">
+        Order Number: <input type="number" id="businessNumberToUpdate" placeholder="Enter Business Number" required>
+    </form> 
+    <br> <br>
+    <form id="updateOrderStatus">
+        Old OrderStatus: <input type="text" id="updateOldOrderStatus" placeholder="Enter Old OrderStatus"> 
+        New OrderStatus: <input type="text" id="updateNewOrderStatus" placeholder="Enter New OrderStatus"> <br><br>
+
+        Old AmountDue <input type="number" id="updateOldAmountDue" placeholder="Enter Old AmountDue"> 
+        New AmountDue <input type="number" id="updateNewAmountDue" placeholder="Enter New AmountDue"> <br><br>
+
+        Old CustomerID: <input type="number" id="updateOldCustomerID" placeholder="Enter Old CustomerID"> 
+        New CustomerID: <input type="number" id="updateNewCustomerID" placeholder="Enter New CustomerID"> <br><br>
+
+        Old DairyPorductSatisfactoryScore: <input type="number" id="updateOldDairyPorductSatisfactoryScore" placeholder="Enter Old DairyPorductSatisfactoryScore"> 
+        New DairyPorductSatisfactoryScore: <input type="number" id="updateNewDairyPorductSatisfactoryScore" placeholder="Enter New DairyPorductSatisfactoryScore"> <br><br>
+
+        Old MarketBusinessNumber: <input type="number" id="updateOldBusinessNumber" placeholder="Enter Old BusinessNumber"> 
+        New MarketBusinessNumber: <input type="number" id="updateNewBusinessNumber" placeholder="Enter New BusinessNumber"> <br><br>
+
+        <button type="submit"> Update </button>
+
+    </form>
+    <br>
     <br>
     <!-- A placeholder to display messages related to the update operation. -->
     <div id="updateNameResultMsg"></div>
