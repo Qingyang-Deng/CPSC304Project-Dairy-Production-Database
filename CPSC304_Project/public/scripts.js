@@ -141,11 +141,6 @@ async function updateOrderTable(event) {
 
 }
 
-// Show the form for users to specify what values to update
-function showUpdateForm(event) {
-
-}
-
 // Project the selected attributes onto the Market table
 async function projectMarketTable(event) {
 
@@ -196,7 +191,7 @@ window.onload = function() {
     document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
     document.getElementById("countDemotable").addEventListener("click", countDemotable);
 
-    document.getElementById("attributeToUpdate").addEventListener("change", showUpdateForm);
+    document.getElementById("updateOrder").addEventListener("submit", updateOrderTable);
     document.getElementById("submitProjection").addEventListener("click", projectMarketTable);
     document.getElementById("submitJoin").addEventListener("click", joinTables);
     document.getElementById("showHighestCattleYield").addEventListener("click", showHighestAvgCattle);
