@@ -105,7 +105,7 @@ async function insertProductManufact2table(event) {
         messageElement.textContent = "Data inserted successfully!";
         fetchTableData();
     } else {
-        messageElement.textContent = "Error inserting data!";
+        messageElement.textContent = "Error:"+responseData.message;
     }
 }
 
