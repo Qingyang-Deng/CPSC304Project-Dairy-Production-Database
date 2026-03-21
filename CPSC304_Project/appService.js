@@ -134,6 +134,67 @@ async function updateNameDemotable(oldName, newName) {
 }
 
 async function updateOrderTable(values) {
+    const tupleKeyValue = values.tupleKey;
+    const newOrderStatusValue = values.newOrderStatus;
+    const newAmountDueValue = values.newAmountDue;
+    const newOrderDateValue = values.newOrderDate;
+    const newCustomerIDValue = values.newCustomerID;
+    const newDairyPorductSatisfactoryScoreValue = values.newDairyPorductSatisfactoryScore;
+    const newMarketBusinessNumberValue = values.newMarketBusinessNumber;
+
+    return await withOracleDB(async (connection) => {
+        if (newOrderStatusValue != " ") {
+            connection.execute(
+                `UPDATE Order_Place_Market
+                SET OrderStatus=:newOrderStatusValue
+                WHERE OrderNumber=:tupleKeyValue`,
+                [newOrderStatusValue, tupleKeyValue],
+                { autoCommit: true }
+            );
+        } else if (newAmountDueValue != " ") {
+            connection.execute(
+                `UPDATE Order_Place_Market
+                SET AmountDue=:newAmountDueValue
+                WHERE OrderNumber=:tupleKeyValue`,
+                [newAmountDueValue, tupleKeyValue],
+                { autoCommit: true }
+            );
+        } else if (newOrderDateValue != " ") {
+            connection.execute(
+                `UPDATE Order_Place_Market
+                SET OrderDate=:newOrderDateValue
+                WHERE OrderNumber=:tupleKeyValue`,
+                [newOrderDateValue, tupleKeyValue],
+                { autoCommit: true }
+            );
+        } else if (newCustomerIDValue != " ") {
+            connection.execute(
+                `UPDATE Order_Place_Market
+                SET CustomerID=:newCustomerIDValue
+                WHERE OrderNumber=:tupleKeyValue`,
+                [newCustomerIDValue, tupleKeyValue],
+                { autoCommit: true }
+            );
+        } else if (newDairyPorductSatisfactoryScoreValue != " ") {
+            connection.execute(
+                `UPDATE Order_Place_Market
+                SET DairyPorductSatisfactoryScore=:newDairyPorductSatisfactoryScoreValue
+                WHERE OrderNumber=:tupleKeyValue`,
+                [newDairyPorductSatisfactoryScoreValue, tupleKeyValue],
+                { autoCommit: true }
+            );
+        } else if (newMarketBusinessNumberValue != " ") {
+            connection.execute(
+                `UPDATE Order_Place_Market
+                SET BusinessNumber=:newMarketBusinessNumberValue
+                WHERE OrderNumber=:tupleKeyValue`,
+                [newMarketBusinessNumberValue, tupleKeyValue],
+                { autoCommit: true }
+            );
+        } else {
+            return false;
+        }
+    })
 
 }
 
