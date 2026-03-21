@@ -133,6 +133,10 @@ async function updateNameDemotable(oldName, newName) {
     });
 }
 
+async function updateOrderTable(values) {
+
+}
+
 async function countDemotable() {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute('SELECT Count(*) FROM DEMOTABLE');
