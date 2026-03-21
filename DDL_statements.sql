@@ -22,7 +22,7 @@ CREATE TABLE Farm (
     Name VARCHAR(50),
     Owner VARCHAR(50) NOT NULL,
     FarmingMethod VARCHAR(50),
-    PastureArea FLOAT(2),
+    PastureArea FLOAT,
     PRIMARY KEY (Location,Name),
     UNIQUE (Location, Owner)
 );
@@ -64,9 +64,9 @@ CREATE TABLE DairyCattle_Raise3 (
 );
 
 CREATE TABLE Milk_Produce_IsSendTo1(
-	CalciumContent Float(2),
-	ProteinContent Float(2),
-	PotassiumContent Float(2),
+	CalciumContent FLOAT,
+	ProteinContent FLOAT,
+	PotassiumContent FLOAT,
 	NutritionLevel CHAR(1),
 	PRIMARY KEY (CalciumContent, ProteinContent, PotassiumContent)
 );
@@ -74,12 +74,12 @@ CREATE TABLE Milk_Produce_IsSendTo1(
 CREATE TABLE Milk_Produce_IsSendTo2 (
 	ID INTEGER,
 	DateOfCollection DATE,
-	CalciumContent Float(2),
-	ProteinContent Float(2),
-	PotassiumContent Float(2),
+	CalciumContent FLOAT,
+	ProteinContent FLOAT,
+	PotassiumContent FLOAT,
 	Name VARCHAR(200) NOT NULL,
 	Location VARCHAR(200) NOT NULL,
-	Yield Float(2),
+	Yield FLOAT,
 	PRIMARY KEY (ID, DateOfCollection),
 	FOREIGN KEY (ID) REFERENCES DairyCattle_Raise3 (ID)
     	ON DELETE CASCADE,
@@ -138,7 +138,7 @@ CREATE TABLE Customer(
 CREATE TABLE Order_Place_Make(
     OrderNumber Integer PRIMARY KEY,
     OrderStatus VARCHAR(50),
-    AmountDue Float(2),
+    AmountDue FLOAT,
     OrderDate DATE,
     CustomerID Integer NOT NULL,
     DairyProductSatisfactoryScore Integer,
@@ -239,19 +239,19 @@ VALUES ('Silver Creek Dairy Production Facility', '1245 Farmstead Way, Truro, NS
 
 INSERT
 INTO DairyCattle_Raise1(DateOfBirth, DateOfLastImmunization)
-VALUES ('2021-01-01', '2025-11-07');
+VALUES (DATE '2021-01-01', DATE '2025-11-07');
 INSERT
 INTO DairyCattle_Raise1(DateOfBirth, DateOfLastImmunization)
-VALUES ('2022-06-12', '2026-01-21');
+VALUES (DATE '2022-06-12', DATE '2026-01-21');
 INSERT
 INTO DairyCattle_Raise1(DateOfBirth, DateOfLastImmunization)
-VALUES ('2020-12-20', '2025-07-09');
+VALUES (DATE '2020-12-20', DATE '2025-07-09');
 INSERT
 INTO DairyCattle_Raise1(DateOfBirth, DateOfLastImmunization)
-VALUES ('2020-09-21', '2025-08-27');
+VALUES (DATE '2020-09-21', DATE '2025-08-27');
 INSERT
 INTO DairyCattle_Raise1(DateOfBirth, DateOfLastImmunization)
-VALUES ('2023-01-31', '2026-02-01');
+VALUES (DATE '2023-01-31', DATE '2026-02-01');
 
 INSERT
 INTO DairyCattle_Raise2(Location, Name, Breed)
@@ -271,19 +271,19 @@ VALUES ('1248 Range Road 232, Foothills County, AB T1S 4K6, Canada', 'E Farm', '
 
 INSERT
 INTO DairyCattle_Raise3(ID, DateOfBirth, LastCalvingDate, Location, Name)
-VALUES (1, '2021-01-01', '2025-01-04', '1234 W 5th Ave, Vancouver, BC W2E 5T7, Canada', 'A Farm');
+VALUES (1, DATE '2021-01-01', DATE '2025-01-04', '1234 W 5th Ave, Vancouver, BC W2E 5T7, Canada', 'A Farm');
 INSERT
 INTO DairyCattle_Raise3(ID, DateOfBirth, LastCalvingDate, Location, Name)
-VALUES (5, '2022-06-12', '2025-11-13', '1101 Moon River PI, North Vancouver, BC P8I 4B4, Canada', 'B Farm');
+VALUES (5, DATE '2022-06-12', DATE '2025-11-13', '1101 Moon River PI, North Vancouver, BC P8I 4B4, Canada', 'B Farm');
 INSERT
 INTO DairyCattle_Raise3(ID, DateOfBirth, LastCalvingDate, Location, Name)
-VALUES (3, '2020-12-20', '2025-05-15', '8760 Subway Rd, Richmond, BC V9T 4W1, Canada', 'C Farm');
+VALUES (3, DATE '2020-12-20', DATE '2025-05-15', '8760 Subway Rd, Richmond, BC V9T 4W1, Canada', 'C Farm');
 INSERT
 INTO DairyCattle_Raise3(ID, DateOfBirth, LastCalvingDate, Location, Name)
-VALUES (7, '2020-09-21', '2025-03-09', '9528 25 Hwy, Halton Hills, ON G9I 3L3, Canada', 'D Farm');
+VALUES (7, DATE '2020-09-21', DATE '2025-03-09', '9528 25 Hwy, Halton Hills, ON G9I 3L3, Canada', 'D Farm');
 INSERT
 INTO DairyCattle_Raise3(ID, DateOfBirth, LastCalvingDate, Location, Name)
-VALUES (8, '2023-01-31', '2025-12-11', '1248 Range Road 232, Foothills County, AB T1S 4K6, Canada', 'E Farm');
+VALUES (8, DATE '2023-01-31', DATE '2025-12-11', '1248 Range Road 232, Foothills County, AB T1S 4K6, Canada', 'E Farm');
 
 
 INSERT
@@ -304,19 +304,19 @@ VALUES (1.10, 29.81, 1.45, 2);
 
 INSERT
 INTO Milk_Produce_IsSendTo2(ID, DateOfCollection, CalciumContent, ProteinContent, PotassiumContent, Name, Location, Yield)
-VALUES (1, '2025-01-05', 1.12, 30.10, 1.51,'Fraser Valley Dairy Processing Plant', '1421 Riverbend Road, Abbotsford, BC, V2S 7K6', 26.10);
+VALUES (1, DATE '2025-01-05', 1.12, 30.10, 1.51,'Fraser Valley Dairy Processing Plant', '1421 Riverbend Road, Abbotsford, BC, V2S 7K6', 26.10);
 INSERT
 INTO Milk_Produce_IsSendTo2(ID, DateOfCollection, CalciumContent, ProteinContent, PotassiumContent, Name, Location, Yield)
-VALUES (5, '2025-12-21', 1.21, 34.74, 1.55, 'Peace River Milk Processing Plant', '88 Prairie Lane, Peace River, AB, T8S 1Y2', 25.51);
+VALUES (5, DATE '2025-12-21', 1.21, 34.74, 1.55, 'Peace River Milk Processing Plant', '88 Prairie Lane, Peace River, AB, T8S 1Y2', 25.51);
 INSERT
 INTO Milk_Produce_IsSendTo2(ID, DateOfCollection, CalciumContent, ProteinContent, PotassiumContent, Name, Location, Yield)
-VALUES (3, '2025-06-29', 1.17, 32.10, 1.52, 'Peace River Milk Processing Plant', '88 Prairie Lane, Peace River, AB, T8S 1Y2', 18.51);
+VALUES (3, DATE '2025-06-29', 1.17, 32.10, 1.52, 'Peace River Milk Processing Plant', '88 Prairie Lane, Peace River, AB, T8S 1Y2', 18.51);
 INSERT
 INTO Milk_Produce_IsSendTo2(ID, DateOfCollection, CalciumContent, ProteinContent, PotassiumContent, Name, Location, Yield)
-VALUES (7, '2025-05-23', 1.08, 27.91, 1.40, 'Golden Plains Dairy Plant', '567 Country Road 12, Winkler, MB, R6W 1K5', 26.08);
+VALUES (7, DATE '2025-05-23', 1.08, 27.91, 1.40, 'Golden Plains Dairy Plant', '567 Country Road 12, Winkler, MB, R6W 1K5', 26.08);
 INSERT
 INTO Milk_Produce_IsSendTo2(ID, DateOfCollection, CalciumContent, ProteinContent, PotassiumContent, Name, Location, Yield)
-VALUES (8, '2026-01-31', 1.10, 29.81, 1.45, 'Silver Creek Dairy Production Facility', '1245 Farmstead Way, Truro, NS, B2N 5G4', 31.24);
+VALUES (8, DATE '2026-01-31', 1.10, 29.81, 1.45, 'Silver Creek Dairy Production Facility', '1245 Farmstead Way, Truro, NS, B2N 5G4', 31.24);
 
 INSERT
 INTO Product_Manufact1(ProductionLineID, Type)
@@ -336,41 +336,41 @@ VALUES (8, 'Yogurt');
 
 INSERT
 INTO Product_Manufact2 (DateOfProduction, ProductionLineID, ExpiryDate)
-VALUES('2025-01-06',10, '2025-01-19');
+VALUES(DATE '2025-01-06',10, DATE '2025-01-19');
 INSERT
 INTO Product_Manufact2 (DateOfProduction, ProductionLineID, ExpiryDate)
-VALUES('2025-12-24',11, '2025-12-31');
+VALUES(DATE '2025-12-24',11, DATE '2025-12-31');
 INSERT
 INTO Product_Manufact2 (DateOfProduction, ProductionLineID, ExpiryDate)
-VALUES('2025-07-05',12, '2025-08-25');
+VALUES(DATE '2025-07-05',12, DATE '2025-08-25');
 INSERT
 INTO Product_Manufact2 (DateOfProduction, ProductionLineID, ExpiryDate)
-VALUES('2025-06-08',4, '2025-08-24');
+VALUES(DATE '2025-06-08',4, DATE '2025-08-24');
 INSERT
 INTO Product_Manufact2 (DateOfProduction, ProductionLineID, ExpiryDate)
-VALUES('2026-02-10',8, '2026-03-29');
+VALUES(DATE '2026-02-10',8, DATE '2026-03-29');
 
 INSERT
 INTO Product_Manufact3(ID, DateOfProduction, ProductionLineID, Name, Location)
-VALUES(5, '2025-01-06',10,'Fraser Valley Dairy Processing Plant', '1421 Riverbend Road, Abbotsford, BC, V2S 7K6');
+VALUES(5, DATE '2025-01-06',10,'Fraser Valley Dairy Processing Plant', '1421 Riverbend Road, Abbotsford, BC, V2S 7K6');
 INSERT
 INTO Product_Manufact3(ID, DateOfProduction, ProductionLineID, Name, Location)
-VALUES(4, '2025-12-24',11,'Peace River Milk Processing Plant', '88 Prairie Lane, Peace River, AB, T8S 1Y2');
+VALUES(4, DATE '2025-12-24',11,'Peace River Milk Processing Plant', '88 Prairie Lane, Peace River, AB, T8S 1Y2');
 INSERT
 INTO Product_Manufact3(ID, DateOfProduction, ProductionLineID, Name, Location)
-VALUES(8, '2025-07-05',12,'Peace River Milk Processing Plant', '88 Prairie Lane, Peace River, AB, T8S 1Y2');
+VALUES(8, DATE '2025-07-05',12,'Peace River Milk Processing Plant', '88 Prairie Lane, Peace River, AB, T8S 1Y2');
 INSERT
 INTO Product_Manufact3(ID, DateOfProduction, ProductionLineID, Name, Location)
-VALUES(9, '2025-06-08',4,'Golden Plains Dairy Plant', '567 Country Road 12, Winkler, MB, R6W 1K5');
+VALUES(9, DATE '2025-06-08',4,'Golden Plains Dairy Plant', '567 Country Road 12, Winkler, MB, R6W 1K5');
 INSERT
 INTO Product_Manufact3(ID, DateOfProduction, ProductionLineID, Name, Location)
-VALUES(11, '2026-02-10', 8, 'Silver Creek Dairy Production Facility', '1245 Farmstead Way, Truro, NS, B2N 5G4');
+VALUES(11, DATE '2026-02-10', 8, 'Silver Creek Dairy Production Facility', '1245 Farmstead Way, Truro, NS, B2N 5G4');
 
 
 
 INSERT
 INTO Market(BusinessNumber, Name, Location, ColdStorageAvailability, CleanlinessScore)
-VALUES('104829375','T&T Supermarket', '179 Keefer Pl, Vancouver, BC', 'A',90);
+VALUES('104829375','TnT Supermarket', '179 Keefer Pl, Vancouver, BC', 'A',90);
 INSERT
 INTO Market(BusinessNumber, Name, Location, ColdStorageAvailability, CleanlinessScore)
 VALUES('587193642','No Frills', '1688 W 4th Ave, Vancouver, BC', 'B',90);
@@ -405,19 +405,19 @@ VALUES(5, 'Akira Tanaka', 'JPN', '9056743210', '18 Sakura St, Richmond BC');
 
 INSERT
 INTO Order_Place_Make(OrderNumber, OrderStatus, AmountDue, OrderDate, CustomerID, DairyProductSatisfactoryScore, BusinessNumber)
-VALUES(1001, 'Pending', 45.75, '2026-03-01', 5, 8, '104829375');
+VALUES(1001, 'Pending', 45.75, DATE '2026-03-01', 5, 8, '104829375');
 INSERT
 INTO Order_Place_Make(OrderNumber, OrderStatus, AmountDue, OrderDate, CustomerID, DairyProductSatisfactoryScore, BusinessNumber)
-VALUES(1002, 'Completed', 32.50, '2026-03-02', 4, 9,'587193642');
+VALUES(1002, 'Completed', 32.50, DATE '2026-03-02', 4, 9,'587193642');
 INSERT
 INTO Order_Place_Make(OrderNumber, OrderStatus, AmountDue, OrderDate, CustomerID, DairyProductSatisfactoryScore, BusinessNumber)
-VALUES(1003, 'Shipped', 67.20, '2026-03-03',3, 7,'316759284');
+VALUES(1003, 'Shipped', 67.20, DATE '2026-03-03',3, 7,'316759284');
 INSERT
 INTO Order_Place_Make(OrderNumber, OrderStatus, AmountDue, OrderDate, CustomerID, DairyProductSatisfactoryScore, BusinessNumber)
-VALUES(1004, 'Cancelled', 0.00, '2026-03-04', 2, 0,'268439517');
+VALUES(1004, 'Cancelled', 0.00, DATE '2026-03-04', 2, 0,'268439517');
 INSERT
 INTO Order_Place_Make(OrderNumber, OrderStatus, AmountDue, OrderDate, CustomerID, DairyProductSatisfactoryScore, BusinessNumber)
-VALUES(1005, 'Completed', 120.99, '2026-03-05',1,10,'748205913');
+VALUES(1005, 'Completed', 120.99, DATE '2026-03-05',1,10,'748205913');
 
 INSERT
 INTO ConsumableDairyProduct_TransportTo_Contain(ID, BusinessNumber, OrderNumber)
@@ -437,19 +437,19 @@ VALUES(11,'587193642',1005);
 
 INSERT
 INTO Made_from(ID, DateOfCollection, ProductID)
-VALUES(1,'2025-01-05',5);
+VALUES(1,DATE '2025-01-05',5);
 INSERT
 INTO Made_from(ID, DateOfCollection, ProductID)
-VALUES(5,'2025-12-21',4);
+VALUES(5,DATE '2025-12-21',4);
 INSERT
 INTO Made_from(ID, DateOfCollection, ProductID)
-VALUES(3,'2025-06-29',8);
+VALUES(3,DATE '2025-06-29',8);
 INSERT
 INTO Made_from(ID, DateOfCollection, ProductID)
-VALUES(7, '2025-05-23',9);
+VALUES(7, DATE '2025-05-23',9);
 INSERT
 INTO Made_from(ID, DateOfCollection, ProductID)
-VALUES(8, '2026-01-31',11);
+VALUES(8, DATE '2026-01-31',11);
 
 
 INSERT
