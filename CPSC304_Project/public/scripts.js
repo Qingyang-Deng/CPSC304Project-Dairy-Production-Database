@@ -138,7 +138,41 @@ async function updateNameDemotable(event) {
 
 // Update the order form
 async function updateOrderTable(event) {
+    event.preventDefault();
 
+    const tupleKeyValue = document.getElementById('orderNumberToUpdate').value;
+    const newOrderStatusValue = document.getElementById('updateNewOrderStatus').value;
+    const newAmountDueValue = document.getElementById('updateNewAmountDue').value;
+    const newOrderDateValue = document.getElementById('updateNewOrderDate').value;
+    const newCustomerIDValue = document.getElementById('updateNewCustomerID').value;
+    const newDairyPorductSatisfactoryScoreValue = document.getElementById('updateNewDairyPorductSatisfactoryScore').value;
+    const newMarketBusinessNumberValue = document.getElementById('updateNewBusinessNumber').value;
+
+    const response = await fetch('/update-order-table', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            tupleKey: tupleKeyValue,
+            newOrderStatus: newOrderStatusValue,
+            newAmountDue: newAmountDueValue,
+            newOrderDate: newOrderDateValue,
+            newCustomerID: newCustomerIDValue,
+            newDairyPorductSatisfactoryScore: newDairyPorductSatisfactoryScoreValue,
+            newMarketBusinessNumber: newMarketBusinessNumberValue
+        })
+    });
+
+    const responseData = await response.json();
+    const messageElement = document.getElementById('updateOrderResultMsg');
+
+    if (responseData.success) {
+        messageElement.textContent = "Order table updated successfully!";
+        fetchTableData();
+    } else {
+        messageElement.textContent = "Error updating Order table!";
+    }
 }
 
 // Project the selected attributes onto the Market table
