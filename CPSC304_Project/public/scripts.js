@@ -79,20 +79,22 @@ async function resetDemotable() {
 }
 
 // Inserts new records into the demotable.
-async function insertDemotable(event) {
+async function insertProductManufact2table(event) {
     event.preventDefault();
 
-    const idValue = document.getElementById('insertId').value;
-    const nameValue = document.getElementById('insertName').value;
+    const dopValue = document.getElementById('insertDateOfProduction').value;
+    const prodValue = parseInt(document.getElementById('insertProductionLineID').value);
+    const edValue = document.getElementById('insertExpiryDate').value;
 
-    const response = await fetch('/insert-demotable', {
+    const response = await fetch('/insert-productManufact2table', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-            id: idValue,
-            name: nameValue
+            DateOfProduction: dopValue,
+            ProductionLineID: prodValue,
+            ExpiryDate:edValue,
         })
     });
 
@@ -221,7 +223,7 @@ window.onload = function() {
     checkDbConnection();
     fetchTableData();
     document.getElementById("resetDemotable").addEventListener("click", resetDemotable);
-    document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
+    document.getElementById('insertProduct_Manufact2').addEventListener("submit",insertProductManufact2table);
     document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
     document.getElementById("countDemotable").addEventListener("click", countDemotable);
 

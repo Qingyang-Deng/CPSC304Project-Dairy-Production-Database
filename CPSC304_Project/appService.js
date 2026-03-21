@@ -105,11 +105,17 @@ async function initiateDemotable() {
     });
 }
 
-async function insertDemotable(id, name) {
+async function insertPM2table(dop,prod,ed) {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(
-            `INSERT INTO DEMOTABLE (id, name) VALUES (:id, :name)`,
-            [id, name],
+            `INSERT
+            INTO Product_Manufact2 (DateOfProduction, ProductionLineID, ExpiryDate) 
+            VALUES (
+                TO_DATE(:dop, 'YYYY-MM-DD'),
+                :prod,
+                TO_DATE(:ed, 'YYYY-MM-DD')
+            )`,
+            [dop,prod,ed],
             { autoCommit: true }
         );
 
@@ -150,7 +156,7 @@ module.exports = {
     testOracleConnection,
     fetchDemotableFromDb,
     initiateDemotable, 
-    insertDemotable, 
+    insertPM2table, 
     updateNameDemotable, 
     countDemotable
 };
