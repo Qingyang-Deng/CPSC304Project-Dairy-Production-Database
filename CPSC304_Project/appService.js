@@ -105,19 +105,59 @@ async function initiateDemotable() {
     });
 }
 
-async function insertDemotable(id, name) {
+async function insertPM2table(dop,prod,ed) {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
-            `INSERT INTO DEMOTABLE (id, name) VALUES (:id, :name)`,
-            [id, name],
+        try {
+             const result = await connection.execute(
+            `INSERT
+            INTO Product_Manufact2 (DateOfProduction, ProductionLineID, ExpiryDate) 
+            VALUES (
+                TO_DATE(:dop, 'YYYY-MM-DD'),
+                :prod,
+                TO_DATE(:ed, 'YYYY-MM-DD')
+            )`,
+            [dop,prod,ed],
             { autoCommit: true }
         );
+        //return result.rowsAffected && result.rowsAffected > 0;
+        return {success: true};
+        } catch(err) {
+            console.error(err);
 
-        return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
-        return false;
+            if (err.errorNum == 2291) {
+                return { success: false, error: "ProductionLineID does not exist" };
+            }
+            if (err.errorNum === 1) {
+                if (err.message.includes("PK_PRODUCT_MANUFACT2")) {
+                    return { success: false, error: "Primary key already exists" };
+                } else if (err.message.includes("UK_PRODUCT_MANUFACT2")) {
+                    return { success: false, error: "Unique key already exists" };
+                } else {
+                    return { success: false, error: "Unique constraint violated" };
+                }
+            }
+
+            return { success: false, error: "Database error"};
+        }
     });
 }
+        // const result = await connection.execute(
+        //     `INSERT
+        //     INTO Product_Manufact2 (DateOfProduction, ProductionLineID, ExpiryDate) 
+        //     VALUES (
+        //         TO_DATE(:dop, 'YYYY-MM-DD'),
+        //         :prod,
+        //         TO_DATE(:ed, 'YYYY-MM-DD')
+        //     )`,
+        //     [dop,prod,ed],
+        //     { autoCommit: true }
+        // );
+
+       // return result.rowsAffected && result.rowsAffected > 0;
+    // }).catch(() => {
+    //     return false;
+//     });
+// }
 
 async function updateNameDemotable(oldName, newName) {
     return await withOracleDB(async (connection) => {
@@ -211,7 +251,7 @@ module.exports = {
     testOracleConnection,
     fetchDemotableFromDb,
     initiateDemotable, 
-    insertDemotable, 
+    insertPM2table, 
     updateNameDemotable, 
     countDemotable
 };

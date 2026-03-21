@@ -29,13 +29,16 @@ router.post("/initiate-demotable", async (req, res) => {
     }
 });
 
-router.post("/insert-demotable", async (req, res) => {
-    const { id, name } = req.body;
-    const insertResult = await appService.insertDemotable(id, name);
-    if (insertResult) {
+router.post("/insert-productManufact2table", async (req, res) => {
+    const {DateOfProduction, ProductionLineID,ExpiryDate} = req.body;
+    const insertResult = await appService.insertPM2table(DateOfProduction,ProductionLineID,ExpiryDate);
+    if (insertResult.success) {
         res.json({ success: true });
     } else {
-        res.status(500).json({ success: false });
+        res.status(500).json({ 
+            success: false,
+            message:insertResult.error
+         });
     }
 });
 
