@@ -247,6 +247,10 @@ async function countDemotable() {
     });
 }
 
+async function projectMarketTable() {
+    
+}
+
 module.exports = {
     testOracleConnection,
     fetchDemotableFromDb,
