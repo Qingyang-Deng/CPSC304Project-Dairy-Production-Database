@@ -247,8 +247,17 @@ async function countDemotable() {
     });
 }
 
-async function projectMarketTable() {
-    
+async function projectMarketTable(attributesToProject) {
+    const attrisToProject = attributesToProject.join(', ');
+
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT ${attrisToProject} FROM Market`
+        );
+        return result;
+    }).catch(() => {
+        return {};
+    });
 }
 
 module.exports = {
@@ -257,5 +266,6 @@ module.exports = {
     initiateDemotable, 
     insertPM2table, 
     updateNameDemotable, 
+    projectMarketTable,
     countDemotable
 };

@@ -208,9 +208,11 @@ async function projectMarketTable(event) {
     const marketAttris = responseData.attris;
     const marketContent = responseData.content;
 
-    if (tableBody || tableHead) {
-        tableBody.innerHTML = '';
-        tableHead.innerHTML = '';
+    tableBody.innerHTML = '';
+    tableHead.innerHTML = '';
+
+    if (!marketAttris || !marketContent) {
+        return;
     }
 
     const thead = tableHead.insertRow();
@@ -269,10 +271,10 @@ async function countDemotable() {
 window.onload = function() {
     checkDbConnection();
     fetchTableData();
-    document.getElementById("resetDemotable").addEventListener("click", resetDemotable);
-    document.getElementById('insertProduct_Manufact2').addEventListener("submit",insertProductManufact2table);
-    document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
-    document.getElementById("countDemotable").addEventListener("click", countDemotable);
+    // document.getElementById("resetDemotable").addEventListener("click", resetDemotable);
+    // document.getElementById('insertProduct_Manufact2').addEventListener("submit",insertProductManufact2table);
+    // document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
+    // document.getElementById("countDemotable").addEventListener("click", countDemotable);
 
     document.getElementById("updateOrder").addEventListener("submit", updateOrderTable);
     document.getElementById("submitProjection").addEventListener("click", projectMarketTable);
