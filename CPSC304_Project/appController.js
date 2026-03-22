@@ -51,6 +51,14 @@ router.post("/update-order-table", async (req, res) => {
     }
 });
 
+router.get('/project-market-table', async (req, res) => {
+    const responseData = await appService.projectMarketTable();
+    res.json({
+        attris: responseData.metaData,
+        content: responseData.rows
+    });
+});
+
 router.get('/count-demotable', async (req, res) => {
     const tableCount = await appService.countDemotable();
     if (tableCount >= 0) {
