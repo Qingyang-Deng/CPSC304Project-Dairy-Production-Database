@@ -238,6 +238,10 @@ async function updateOrderTable(values) {
 
 }
 
+async function showHighAvgYieldCattle() {
+
+}
+
 async function countDemotable() {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute('SELECT Count(*) FROM DEMOTABLE');
@@ -267,5 +271,6 @@ module.exports = {
     insertPM2table, 
     updateNameDemotable, 
     projectMarketTable,
+    showHighAvgYieldCattle,
     countDemotable
 };
