@@ -238,6 +238,27 @@ async function joinTables(event) {
 
 // Show cattle with avg yield above overall avg 
 async function showHighestAvgCattle() {
+    const tableElement = document.getElementById('displayHighestCattleYield');
+    const tableBody = tableElement.querySelector('tbody');
+
+    const response = await fetch("/show-high-avg-yield-cattle", {
+        method: 'GET'
+    });
+
+    const responseData = await response.json();
+    const demotableContent = responseData.data;
+
+    if (tableBody) {
+        tableBody.innerHTML = '';
+    }
+
+    demotableContent.forEach(user => {
+        const row = tableBody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
 
 }
 
