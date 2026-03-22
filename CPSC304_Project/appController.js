@@ -52,7 +52,7 @@ router.post("/update-order-table", async (req, res) => {
 });
 
 router.get('/project-market-table', async (req, res) => {
-    const responseData = await appService.projectMarketTable();
+    const responseData = await appService.projectMarketTable(req);
     res.json({
         attris: responseData.metaData,
         content: responseData.rows

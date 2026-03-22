@@ -181,20 +181,36 @@ async function updateOrderTable(event) {
 async function projectMarketTable(event) {
     event.preventDefault();
 
+    const selects = document.getElementById('attributesToProject').querySelectorAll('select');
+    const attributesToProject = [];
+    Array.from(selects).forEach(select => {
+        const attri = select.value;
+        if (attri != "Empty") {
+            attributesToProject.push(attri);
+        }
+    })
+
     const tableElement = document.getElementById('projectMarketTable');
     const tableBody = tableElement.querySelector('tbody');
     const tableHead = tableElement.querySelector('thead');
 
     const response = await fetch('/project-market-table', {
-        method: 'GET'
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            attributesToProject: attributesToProject
+        })
     });
 
     const responseData = await response.json();
     const marketAttris = responseData.attris;
     const marketContent = responseData.content;
 
-    if (tableBody) {
+    if (tableBody || tableHead) {
         tableBody.innerHTML = '';
+        tableHead.innerHTML = '';
     }
 
     const thead = tableHead.insertRow();
