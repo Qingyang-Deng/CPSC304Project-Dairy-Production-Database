@@ -179,6 +179,37 @@ async function updateOrderTable(event) {
 
 // Project the selected attributes onto the Market table
 async function projectMarketTable(event) {
+    event.preventDefault();
+
+    const tableElement = document.getElementById('projectMarketTable');
+    const tableBody = tableElement.querySelector('tbody');
+    const tableHead = tableElement.querySelector('thead');
+
+    const response = await fetch('/project-market-table', {
+        method: 'GET'
+    });
+
+    const responseData = await response.json();
+    const marketAttris = responseData.attris;
+    const marketContent = responseData.content;
+
+    if (tableBody) {
+        tableBody.innerHTML = '';
+    }
+
+    const thead = tableHead.insertRow();
+    marketAttris.forEach((obj) => {
+        const cell = thead.insertCell();
+        cell.textContent = obj.name;
+    });
+
+    marketContent.forEach(user => {
+        const row = tableBody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
 
 }
 
