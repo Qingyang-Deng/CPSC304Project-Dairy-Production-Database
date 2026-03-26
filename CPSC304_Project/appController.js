@@ -68,6 +68,11 @@ router.post('/project-market-table', async (req, res) => {
     }
 });
 
+router.get('/show-high-avg-yield-cattle', async (req, res) => {
+    const highAvgYieldCattle = await appService.showHighAvgYieldCattle();
+    res.json({data: highAvgYieldCattle});
+})
+
 router.get('/count-demotable', async (req, res) => {
     const tableCount = await appService.countDemotable();
     if (tableCount >= 0) {
