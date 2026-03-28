@@ -54,7 +54,6 @@ router.post("/update-order-table", async (req, res) => {
 router.post('/project-market-table', async (req, res) => {
     const { attributesToProject } = req.body;
     const responseData = await appService.projectMarketTable(attributesToProject);
-    console.log(responseData);
     if (responseData && responseData.rows && responseData.metaData) {
         res.json({
             attris: responseData.metaData,
@@ -67,6 +66,23 @@ router.post('/project-market-table', async (req, res) => {
         });
     }
 });
+
+router.post('/join-Lab1-And-Lab2', async (req, res) => {
+    const { lab1Attri } = req.body.lab1Attri;
+    const { lab2Attri } = req.body.lab2Attri;
+    const responseData = await appService.joinLabs(lab1Attri, lab2Attri);
+    if (responseData && responseData.rows && responseData.metaData) {
+        res.json({
+            attris: responseData.metaData,
+            content: responseData.rows
+        });
+    } else {
+        res.json({
+            attriss: [],
+            content: []
+        });
+    }
+})
 
 router.get('/show-high-avg-yield-cattle', async (req, res) => {
     const highAvgYieldCattle = await appService.showHighAvgYieldCattle();
