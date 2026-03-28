@@ -269,6 +269,8 @@ async function projectMarketTable(attributesToProject) {
     });
 }
 
+async function joinLabs(attriLab1, attriLab2) {}
+
 module.exports = {
     testOracleConnection,
     fetchDemotableFromDb,
@@ -276,6 +278,7 @@ module.exports = {
     insertPM2table, 
     updateNameDemotable, 
     projectMarketTable,
+    joinLabs,
     showHighAvgYieldCattle,
     countDemotable
 };
