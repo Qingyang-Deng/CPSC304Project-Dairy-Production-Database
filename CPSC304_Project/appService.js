@@ -280,6 +280,28 @@ async function joinLabs(lab1Attri, lab2Attri) {
     });
 }
 
+async function showBrandsAllDairy() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `Select DISTINCT Brand 
+            FROM Factory f1 
+            WHERE NOT EXISTS (SELECT DISTINCT Type 
+                                FROM Product_Manufact1 
+                                MINUS 
+                                SELECT DISTINCT pm1.Type 
+                                FROM Product_Manufact1 pm1, Product_Manufact2 pm2, Product_Manufact3 pm3, Factory f2 
+                                WHERE pm1.ProductionLineID = pm2.ProductionLineID AND 
+                                pm2.ProductionLineID = pm3.ProductionLineID AND 
+                                pm2.DateOfProduction = pm3.DateOfProduction AND 
+                                f2.Name = pm3.Name AND 
+                                f2.Location = pm3.Location AND 
+                                f1.Brand = f2.Brand)`);
+        return result.rows;
+    }).catch(() => {
+        return [];
+    });
+}
+
 module.exports = {
     testOracleConnection,
     fetchDemotableFromDb,
@@ -289,5 +311,6 @@ module.exports = {
     projectMarketTable,
     joinLabs,
     showHighAvgYieldCattle,
+    showBrandsAllDairy,
     countDemotable
 };
