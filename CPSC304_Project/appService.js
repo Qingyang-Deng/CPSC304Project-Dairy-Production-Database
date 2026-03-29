@@ -269,7 +269,16 @@ async function projectMarketTable(attributesToProject) {
     });
 }
 
-async function joinLabs(attriLab1, attriLab2) {}
+async function joinLabs(lab1Attri, lab2Attri) {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(
+            `SELECT l2.*, l1.Email FROM Lab1 l1, Lab2 l2 WHERE l1.${lab1Attri} = l2.${lab2Attri}`
+        );
+        return result;
+    }).catch(() => {
+        return {};
+    });
+}
 
 module.exports = {
     testOracleConnection,
