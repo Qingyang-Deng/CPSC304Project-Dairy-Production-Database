@@ -88,6 +88,10 @@ router.get('/show-high-avg-yield-cattle', async (req, res) => {
     res.json({data: highAvgYieldCattle});
 })
 
+router.get('/show-brands-all-dairy', async (req, res) => {
+    
+})
+
 router.get('/count-demotable', async (req, res) => {
     const tableCount = await appService.countDemotable();
     if (tableCount >= 0) {
