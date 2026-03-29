@@ -314,7 +314,27 @@ async function showHighestAvgCattle() {
 
 // Show brands that offer every type of dairy product
 async function showBrandsAllDairy() {
-    
+    const tableElement = document.getElementById('displayBrandsAllType');
+    const tableBody = tableElement.querySelector('tbody');
+
+    const response = await fetch("/show-brands-all-dairy", {
+        method: 'GET'
+    });
+
+    const responseData = await response.json();
+    const demotableContent = responseData.data;
+
+    if (tableBody) {
+        tableBody.innerHTML = '';
+    }
+
+    demotableContent.forEach(user => {
+        const row = tableBody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
 }
 
 // Counts rows in the demotable.
