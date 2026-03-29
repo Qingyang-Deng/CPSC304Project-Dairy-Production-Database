@@ -89,7 +89,8 @@ router.get('/show-high-avg-yield-cattle', async (req, res) => {
 })
 
 router.get('/show-brands-all-dairy', async (req, res) => {
-    
+    const brandsAllDairy = await appService.showBrandsAllDairy();
+    res.json({data: brandsAllDairy});
 })
 
 router.get('/count-demotable', async (req, res) => {
