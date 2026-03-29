@@ -68,8 +68,7 @@ router.post('/project-market-table', async (req, res) => {
 });
 
 router.post('/join-Lab1-And-Lab2', async (req, res) => {
-    const { lab1Attri } = req.body.lab1Attri;
-    const { lab2Attri } = req.body.lab2Attri;
+    const { lab1Attri, lab2Attri } = req.body
     const responseData = await appService.joinLabs(lab1Attri, lab2Attri);
     if (responseData && responseData.rows && responseData.metaData) {
         res.json({
