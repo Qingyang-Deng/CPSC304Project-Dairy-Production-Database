@@ -233,6 +233,56 @@ async function projectMarketTable(event) {
 
 // Join the Lab1 and Lab2 tables
 async function joinTables(event) {
+    event.preventDefault();
+
+    const attriLab1 = document.getElementById('lab1ContactAttrs').value;
+    const attriLab2 = document.getElementById('lab2LocationAttrs').value;
+
+    if(!attriLab1 || !attriLab2) {
+        alert("Please choose one attribute from each table!");
+        return;
+    }
+
+    const tableElement = document.getElementById('jointTableDisplay');
+    const tableBody = tableElement.querySelector('tbody');
+    const tableHead = tableElement.querySelector('thead');
+
+    const response = await fetch('/join-Lab1-And-Lab2', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            lab1Attri: attriLab1,
+            lab2Attri: attriLab2
+        })
+    })
+
+    const responseData = await response.json();
+    const labAttris = responseData.attris;
+    const labContent = responseData.content;
+
+    tableBody.innerHTML = '';
+    tableHead.innerHTML = '';
+
+    if (!labAttris || !labContent) {
+        alert("Error in joining the tables!");
+        return;
+    }
+
+    const thead = tableHead.insertRow();
+    labAttris.forEach((obj) => {
+        const cell = thead.insertCell();
+        cell.textContent = obj.name;
+    });
+
+    labContent.forEach(user => {
+        const row = tableBody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
 
 }
 
