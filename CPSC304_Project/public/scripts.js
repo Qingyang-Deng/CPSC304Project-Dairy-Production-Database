@@ -231,6 +231,37 @@ async function projectMarketTable(event) {
 
 }
 
+async function deleteFromFarm(event) {
+    event.preventDefault();
+
+    const location = document.getElementById('LocationToDelete').value;
+    const name = document.getElementById('NameToDelete').value;
+
+    const response = await fetch('/delete-farm', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            Location:location,
+            Name:name
+        })
+    });
+
+    const responseData = await response.json();
+    const messageElement = document.getElementById("deleteResultMsg");
+
+    if (responseData.success) {
+        messageElement.textContent="Farm deleted successfully!";
+        document.getElementById('LocationToDelete').value = "";
+        document.getElementById('NameToDelete').value = "";
+        fetchTableData();
+    } else {
+        messageElement.textContent="Error:"+responseData.message;
+    }
+}
+
+
 // Join the Lab1 and Lab2 tables
 async function joinTables(event) {
     event.preventDefault();
@@ -337,6 +368,7 @@ async function showBrandsAllDairy() {
     });
 }
 
+
 // Counts rows in the demotable.
 // Modify the function accordingly if using different aggregate functions or procedures.
 async function countDemotable() {
@@ -363,7 +395,7 @@ window.onload = function() {
     checkDbConnection();
     fetchTableData();
     // document.getElementById("resetDemotable").addEventListener("click", resetDemotable);
-    // document.getElementById('insertProduct_Manufact2').addEventListener("submit",insertProductManufact2table);
+    document.getElementById('insertProduct_Manufact2').addEventListener("submit",insertProductManufact2table);
     // document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
     // document.getElementById("countDemotable").addEventListener("click", countDemotable);
 
@@ -372,6 +404,7 @@ window.onload = function() {
     document.getElementById("submitJoin").addEventListener("click", joinTables);
     document.getElementById("showHighestCattleYield").addEventListener("click", showHighestAvgCattle);
     document.getElementById("showBrandsAllType").addEventListener("click", showBrandsAllDairy);
+    document.getElementById("deleteFarmForm").addEventListener("submit",deleteFromFarm);
 
 };
 

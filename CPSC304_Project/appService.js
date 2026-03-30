@@ -141,6 +141,11 @@ async function insertPM2table(dop,prod,ed) {
         }
     });
 }
+
+async function deleteFarm(l,n) {
+    // !!!
+    // potential error: PK doesn't exist
+}
         // const result = await connection.execute(
         //     `INSERT
         //     INTO Product_Manufact2 (DateOfProduction, ProductionLineID, ExpiryDate) 
