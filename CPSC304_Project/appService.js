@@ -85,6 +85,15 @@ async function fetchDemotableFromDb() {
     });
 }
 
+async function displayOrderTable() {
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute('SELECT * FROM Order_Place_Market');
+        return result.rows;
+    }).catch(() => {
+        return [];
+    });
+}
+
 async function initiateDemotable() {
     return await withOracleDB(async (connection) => {
         try {
@@ -396,6 +405,7 @@ async function showBrandsAllDairy() {
 module.exports = {
     testOracleConnection,
     fetchDemotableFromDb,
+    displayOrderTable,
     initiateDemotable, 
     insertPM2table, 
     updateNameDemotable, 
