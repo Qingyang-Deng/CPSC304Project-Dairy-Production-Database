@@ -42,6 +42,19 @@ router.post("/insert-productManufact2table", async (req, res) => {
     }
 });
 
+router.post('/delete-farm', async (req,res) => {
+    //const {Location,Name} = req.body;
+    const deleteResult = await appService.deleteFarm(req.body);
+    if (deleteResult.success) {
+        res.json({success: true});
+    } else {
+        res.status(500).json({
+            success: false,
+            message: deleteResult.error
+        });
+    }
+});
+
 router.post("/update-order-table", async (req, res) => {
     const updateResult = await appService.updateOrderTable(req.body);
     res.json({response: updateResult});

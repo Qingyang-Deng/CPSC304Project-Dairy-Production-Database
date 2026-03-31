@@ -117,32 +117,47 @@
     <br><hr><br> <!-- ========================================================================= -->
 
     <h2>Selection on the Factory Table</h2>
-    <div id="selectionTableDisplay"></div>
+    <table id="selectionTableDisplay" border="1">
+        <thead>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+    <br>
     <form id="selectionForm">
         <br>
         <p> The Selection Condition: </p> <br>
-        <label>Attribute:</label>
-        <select id="SelectionAttribute">
-            <option value="">-- Select Attribute --</option>
-            <option value="Name"> Name </option>
-            <option value="Location"> Location </option>
-            <option value="Brand"> Owner </option>
-            <option value="MilkSterilizationMethod"> MilkSterilizationMethod </option>
-            <option value="NumberOfMachine"> NumberOfMachine </option>
-        </select>
+        <div id="conditionsContainer">
+            <div class="condition">
+                <label>Attribute:</label>
+                <select id="SelectionAttribute">
+                    <option value="">-- Select Attribute --</option>
+                    <option value="Name"> Name </option>
+                    <option value="Location"> Location </option>
+                    <option value="Brand"> Owner </option>
+                    <option value="MilkSterilizationMethod"> MilkSterilizationMethod </option>
+                    <option value="NumberOfMachine"> NumberOfMachine </option>
+                </select>
 
-        <label>Operator:</label>
-        <select id="SelectOperator">
-            <option value="">-- Operator --</option>
-            <option value="=">=</option>
-            <option value=">">&gt;</option>
-            <option value="<">&lt;</option>
-        </select>
+                <label>Operator:</label>
+                <select id="SelectOperator">
+                    <option value="">-- Operator --</option>
+                    <option value="=">=</option>
+                    <option value=">">&gt;</option>
+                    <option value="<">&lt;</option>
+                </select>
 
-        <label>Value:</label>
-        <input type="text" id="val" placeholder="Enter value">
-        <br><br>
+                <label>Value:</label>
+                <input type="text" id="val" placeholder="Enter value" required>
 
+                <select class="logic">
+                    <option value="AND">AND</option>
+                    <option value="OR">OR</option>
+                </select>
+                <button class="remove">Remove</button>
+            </div>
+        </div>
+        <button id="addCondition">Add Condition</button>
         <button type="reset">Reset</button>
         <button type="submit">Result</button>
     </form>

@@ -234,6 +234,74 @@ async function projectMarketTable(event) {
 
 }
 
+async function deleteFromFarm(event) {
+    event.preventDefault();
+
+    const location = document.getElementById('LocationToDelete').value;
+    const name = document.getElementById('NameToDelete').value;
+
+    const response = await fetch('/delete-farm', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            Location:location,
+            Name:name
+        })
+    });
+
+    const responseData = await response.json();
+    const messageElement = document.getElementById("deleteResultMsg");
+
+    if (responseData.success) {
+        messageElement.textContent="Farm deleted successfully!";
+        document.getElementById('LocationToDelete').value = "";
+        document.getElementById('NameToDelete').value = "";
+        fetchTableData();
+    } else {
+        messageElement.textContent="Error:"+responseData.message;
+    }
+}
+
+async function selectionOnFactory(event){
+    // !!! not finished , adjust following the new UI
+    // to deal with arbitrary number of clauses
+    event.preventDefault();
+
+    const attr = document.getElementById("SelectionAttribute").value;
+    const opr = document.getElementById("SelectOperator").value;
+    const val = document.getElementById("val").value;
+
+    if (!attr || !opr) {
+        alert("Please choose an attribute and an operator!");
+        return;
+    }
+
+    const tableElement = document.getElementById("selectionTableDisplay");
+    const tableBody = tableElement.querySelector("tbody");
+    const tableHead = tableElement.querySelector("thead");
+
+    const response = await fetch('/select-from-factory', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            attr: attr,
+            opr: opr,
+            val: val,
+        })
+    })
+
+    const responseData = response.json();
+}
+
+async function resetSelectionTable(event){
+    // reset selection input to empty
+}
+
+
 // Join the Lab1 and Lab2 tables
 async function joinTables(event) {
     event.preventDefault();
@@ -340,6 +408,7 @@ async function showBrandsAllDairy() {
     });
 }
 
+
 // Counts rows in the demotable.
 // Modify the function accordingly if using different aggregate functions or procedures.
 async function countDemotable() {
@@ -370,12 +439,15 @@ window.onload = function() {
     // document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
     // document.getElementById("countDemotable").addEventListener("click", countDemotable);
 
+    document.getElementById('insertProduct_Manufact2').addEventListener("submit",insertProductManufact2table);
     document.getElementById("updateOrder").addEventListener("submit", updateOrderTable);
     document.getElementById("submitProjection").addEventListener("click", projectMarketTable);
     document.getElementById("submitJoin").addEventListener("click", joinTables);
     document.getElementById("showHighestCattleYield").addEventListener("click", showHighestAvgCattle);
     document.getElementById("showBrandsAllType").addEventListener("click", showBrandsAllDairy);
-
+    document.getElementById("deleteFarmForm").addEventListener("submit",deleteFromFarm);
+    document.getElementById("selectionForm").addEventListener("submit",selectionOnFactory);
+    document.getElementById("selectionForm").addEventListener("reset",resetSelectionTable);
 };
 
 // General function to refresh the displayed table data. 

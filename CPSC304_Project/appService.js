@@ -116,7 +116,7 @@ async function insertPM2table(dop,prod,ed) {
                 :prod,
                 TO_DATE(:ed, 'YYYY-MM-DD')
             )`,
-            [dop,prod,ed],
+            {dop:dop,prod:prod,ed:ed},
             { autoCommit: true }
         );
         //return result.rowsAffected && result.rowsAffected > 0;
@@ -138,6 +138,26 @@ async function insertPM2table(dop,prod,ed) {
             }
 
             return { success: false, error: "Database error"};
+        }
+    });
+}
+
+async function deleteFarm(l,n) {
+    return await withOracleDB(async (connection) => {
+        try {
+            const result = await connection.execute(
+                'DELETE FROM Farm WHERE Location = :l AND Name = :n',
+                {l:l,n:n},
+                { autoCommit: true }
+            );
+
+            if (result.rowsAffected===0) {
+                return {success: false, error: "Farm not found."};
+            }
+            return {success: true};
+        } catch(err) {
+            console.error(err);
+            return {success: false, error: "Database Error"};
         }
     });
 }
@@ -384,5 +404,6 @@ module.exports = {
     joinLabs,
     showHighAvgYieldCattle,
     showBrandsAllDairy,
-    countDemotable
+    countDemotable,
+    deleteFarm
 };
