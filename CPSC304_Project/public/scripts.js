@@ -169,12 +169,15 @@ async function updateOrderTable(event) {
     const responseData = await response.json();
     const messageElement = document.getElementById('updateOrderResultMsg');
 
-    if (responseData.success) {
-        messageElement.textContent = "Order table updated successfully!";
-        fetchTableData();
-    } else {
-        messageElement.textContent = "Error updating Order table!";
-    }
+    responseData.response.forEach(result => {
+        if(result.success===false && result.error==="") {
+            messageElement.innerHTML += "<br>" + result.attribute + " not updated!";
+        } else if (result.success===false && result.error) {
+            messageElement.innerHTML += "<br>Error in updating "+result.attribute+" with error message: " + result.error;
+        } else {
+            messageElement.innerHTML += "<br>" + result.attribute + " updated successfully!"
+        }
+    });
 }
 
 // Project the selected attributes onto the Market table
