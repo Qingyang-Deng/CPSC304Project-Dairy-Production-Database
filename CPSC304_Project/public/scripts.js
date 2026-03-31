@@ -62,6 +62,32 @@ async function fetchAndDisplayUsers() {
     });
 }
 
+// Fetches data from the ordertable and displays it.
+async function fetchAndDisplayOrders() {
+    const tableElement = document.getElementById('Ordertable');
+    const tableBody = tableElement.querySelector('tbody');
+
+    const response = await fetch('/ordertable', {
+        method: 'GET'
+    });
+
+    const responseData = await response.json();
+    const ordertableContent = responseData.data;
+
+    // Always clear old, already fetched data before new fetching process.
+    if (tableBody) {
+        tableBody.innerHTML = '';
+    }
+
+    ordertableContent.forEach(user => {
+        const row = tableBody.insertRow();
+        user.forEach((field, index) => {
+            const cell = row.insertCell(index);
+            cell.textContent = field;
+        });
+    });
+}
+
 // This function resets or initializes the demotable.
 async function resetDemotable() {
     const response = await fetch("/initiate-demotable", {
