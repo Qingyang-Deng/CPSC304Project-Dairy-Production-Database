@@ -261,6 +261,43 @@ async function deleteFromFarm(event) {
     }
 }
 
+async function selectionOnFactory(event){
+    // !!! not finished , adjust following the new UI
+    // to deal with arbitrary number of clauses
+    event.preventDefault();
+
+    const attr = document.getElementById("SelectionAttribute").value;
+    const opr = document.getElementById("SelectOperator").value;
+    const val = document.getElementById("val").value;
+
+    if (!attr || !opr) {
+        alert("Please choose an attribute and an operator!");
+        return;
+    }
+
+    const tableElement = document.getElementById("selectionTableDisplay");
+    const tableBody = tableElement.querySelector("tbody");
+    const tableHead = tableElement.querySelector("thead");
+
+    const response = await fetch('/select-from-factory', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            attr: attr,
+            opr: opr,
+            val: val,
+        })
+    })
+
+    const responseData = response.json();
+}
+
+async function resetSelectionTable(event){
+    // reset selection input to empty
+}
+
 
 // Join the Lab1 and Lab2 tables
 async function joinTables(event) {
@@ -406,7 +443,8 @@ window.onload = function() {
     document.getElementById("showHighestCattleYield").addEventListener("click", showHighestAvgCattle);
     document.getElementById("showBrandsAllType").addEventListener("click", showBrandsAllDairy);
     document.getElementById("deleteFarmForm").addEventListener("submit",deleteFromFarm);
-
+    document.getElementById("selectionForm").addEventListener("submit",selectionOnFactory);
+    document.getElementById("selectionForm").addEventListener("reset",resetSelectionTable);
 };
 
 // General function to refresh the displayed table data. 
