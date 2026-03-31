@@ -44,11 +44,7 @@ router.post("/insert-productManufact2table", async (req, res) => {
 
 router.post("/update-order-table", async (req, res) => {
     const updateResult = await appService.updateOrderTable(req.body);
-    if (updateResult) {
-        res.json({ success: true });
-    } else {
-        res.status(500).json({ success: false });
-    }
+    res.json({response: updateResult});
 });
 
 router.post('/project-market-table', async (req, res) => {
