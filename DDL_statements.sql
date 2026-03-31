@@ -500,3 +500,39 @@ VALUES(9,'654 Labview Blvd, Vancouver, BC', 'Coastal Molecular Lab');
 INSERT
 INTO ExperimentalMaterial_DeliverTo(ID, Location, Name)
 VALUES(11,'987 Life Sciences Dr, Surrey, BC', 'Richmond Life Sciences');
+
+/*
+CREATE view Avg_yield_each_cattle(ID, Avg_yield) AS
+SELECT ID, avg(yield) AS Avg_yield
+FROM Milk_Produce_IsSendTo2
+GROUP BY ID;
+
+INSERT
+INTO Product_Manufact3(ID, DateOfProduction, ProductionLineID, Name, Location)
+VALUES(15, DATE '2025-01-06',10,'Golden Plains Dairy Plant', '567 Country Road 12, Winkler, MB, R6W 1K5');
+INSERT
+INTO Product_Manufact3(ID, DateOfProduction, ProductionLineID, Name, Location)
+VALUES(16, DATE '2025-12-24',11,'Golden Plains Dairy Plant', '567 Country Road 12, Winkler, MB, R6W 1K5');
+INSERT
+INTO Product_Manufact3(ID, DateOfProduction, ProductionLineID, Name, Location)
+VALUES(17, DATE '2025-07-05',12,'Golden Plains Dairy Plant', '567 Country Road 12, Winkler, MB, R6W 1K5');
+INSERT
+INTO Product_Manufact3(ID, DateOfProduction, ProductionLineID, Name, Location)
+VALUES(18, DATE '2025-06-08',4,'Golden Plains Dairy Plant', '567 Country Road 12, Winkler, MB, R6W 1K5');
+INSERT
+INTO Product_Manufact3(ID, DateOfProduction, ProductionLineID, Name, Location)
+VALUES(19, DATE '2026-02-10', 8, 'Golden Plains Dairy Plant', '567 Country Road 12, Winkler, MB, R6W 1K5');
+
+Select DISTINCT Brand
+FROM Factory f1
+WHERE NOT EXISTS (SELECT DISTINCT Type
+                FROM Product_Manufact1
+                MINUS
+                SELECT DISTINCT pm1.Type
+                FROM Product_Manufact1 pm1, Product_Manufact2 pm2, Product_Manufact3 pm3, Factory f2
+                WHERE pm1.ProductionLineID = pm2.ProductionLineID AND
+                pm2.ProductionLineID = pm3.ProductionLineID AND
+                pm2.DateOfProduction = pm3.DateOfProduction AND
+                f2.Name = pm3.Name AND
+                f2.Location = pm3.Location AND
+                f1.Brand = f2.Brand);
