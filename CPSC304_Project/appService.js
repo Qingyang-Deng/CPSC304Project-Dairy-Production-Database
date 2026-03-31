@@ -181,60 +181,131 @@ async function updateOrderTable(values) {
     const newCustomerIDValue = values.newCustomerID;
     const newDairyPorductSatisfactoryScoreValue = values.newDairyPorductSatisfactoryScore;
     const newMarketBusinessNumberValue = values.newMarketBusinessNumber;
+    const response = [];
 
-    return await withOracleDB(async (connection) => {
-        if (newOrderStatusValue != " ") {
-            connection.execute(
+    await withOracleDB(async (connection) => {
+        if (newOrderStatusValue) {
+            try {
+            const result = await connection.execute(
                 `UPDATE Order_Place_Market
                 SET OrderStatus=:newOrderStatusValue
                 WHERE OrderNumber=:tupleKeyValue`,
                 [newOrderStatusValue, tupleKeyValue],
                 { autoCommit: true }
             );
-        } else if (newAmountDueValue != " ") {
-            connection.execute(
+            response.push({attribute: "OrderStatus",
+                            success: result.rowsAffected && result.rowsAffected > 0,
+                            error: ""
+                });
+            } catch(err) {
+            response.push({attribute: "OrderStatus",
+                        success: false,
+                            error: err.message
+            });
+        }}});
+    await withOracleDB(async (connection) => {
+        if (newAmountDueValue) {
+            try {
+            const result = await connection.execute(
                 `UPDATE Order_Place_Market
                 SET AmountDue=:newAmountDueValue
                 WHERE OrderNumber=:tupleKeyValue`,
                 [newAmountDueValue, tupleKeyValue],
                 { autoCommit: true }
             );
-        } else if (newOrderDateValue != " ") {
-            connection.execute(
+            response.push({attribute: "AmountDue",
+                            success: result.rowsAffected && result.rowsAffected > 0,
+                               error: ""
+                });
+        } catch(err) {
+            response.push({attribute: "AmountDue",
+                        success: false,
+                            error: err.message
+            });
+        }}});
+    await withOracleDB(async (connection) => {       
+        if (newOrderDateValue) {
+           try {
+            const result = await connection.execute(
                 `UPDATE Order_Place_Market
                 SET OrderDate=:newOrderDateValue
                 WHERE OrderNumber=:tupleKeyValue`,
                 [newOrderDateValue, tupleKeyValue],
                 { autoCommit: true }
             );
-        } else if (newCustomerIDValue != " ") {
-            connection.execute(
+            response.push({attribute: "OrderDate",
+                            success: result.rowsAffected && result.rowsAffected > 0,
+                               error: ""
+                });
+        } catch(err) {
+            response.push({attribute: "OrderDate",
+                        success: false,
+                            error: err.message
+            });
+        }
+    }});
+    await withOracleDB(async (connection) => {  
+        if (newCustomerIDValue) {
+            try {
+            const result = await connection.execute(
                 `UPDATE Order_Place_Market
                 SET CustomerID=:newCustomerIDValue
                 WHERE OrderNumber=:tupleKeyValue`,
                 [newCustomerIDValue, tupleKeyValue],
                 { autoCommit: true }
             );
-        } else if (newDairyPorductSatisfactoryScoreValue != " ") {
-            connection.execute(
+            response.push({attribute: "CustomerID",
+                            success: result.rowsAffected && result.rowsAffected > 0,
+                               error: ""
+                });
+            } catch(err) {
+            response.push({attribute: "CustomerID",
+                            success: false,
+                            error: err.message
+            });
+        }}});
+    await withOracleDB(async (connection) => {
+        if (newDairyPorductSatisfactoryScoreValue) {
+            try {
+            const result = await connection.execute(
                 `UPDATE Order_Place_Market
                 SET DairyPorductSatisfactoryScore=:newDairyPorductSatisfactoryScoreValue
                 WHERE OrderNumber=:tupleKeyValue`,
                 [newDairyPorductSatisfactoryScoreValue, tupleKeyValue],
                 { autoCommit: true }
             );
-        } else if (newMarketBusinessNumberValue != " ") {
-            connection.execute(
+            response.push({attribute: "DairyPorductSatisfactoryScore",
+                        success: result.rowsAffected && result.rowsAffected > 0,
+                               error: ""
+                });
+            } catch(err) {
+            response.push({attribute: "DairyPorductSatisfactoryScore",
+                            success: false,
+                            error: err.message
+            });
+        }}});
+    await withOracleDB(async (connection) => {
+        if (newMarketBusinessNumberValue) {
+            try {
+            const result = await connection.execute(
                 `UPDATE Order_Place_Market
                 SET BusinessNumber=:newMarketBusinessNumberValue
                 WHERE OrderNumber=:tupleKeyValue`,
                 [newMarketBusinessNumberValue, tupleKeyValue],
                 { autoCommit: true }
             );
-        } else {
-            return false;
-        }
-    })
+            response.push({attribute: "BusinessNumber",
+                                success: result.rowsAffected && result.rowsAffected > 0,
+                               error: ""
+                });
+            } catch(err) {
+            response.push({attribute: "BusinessNumber",
+                            success: false,
+                            error: err.message
+            });
+        }}});
+
+        return response;
 
 }
 
@@ -308,6 +379,7 @@ module.exports = {
     initiateDemotable, 
     insertPM2table, 
     updateNameDemotable, 
+    updateOrderTable,
     projectMarketTable,
     joinLabs,
     showHighAvgYieldCattle,
