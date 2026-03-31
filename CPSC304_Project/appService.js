@@ -87,7 +87,7 @@ async function fetchDemotableFromDb() {
 
 async function displayOrderTable() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM Order_Place_Market');
+        const result = await connection.execute('SELECT * FROM Order_Place_Make');
         return result.rows;
     }).catch(() => {
         return [];
@@ -216,7 +216,7 @@ async function updateOrderTable(values) {
         if (newOrderStatusValue) {
             try {
             const result = await connection.execute(
-                `UPDATE Order_Place_Market
+                `UPDATE Order_Place_Make
                 SET OrderStatus=:newOrderStatusValue
                 WHERE OrderNumber=:tupleKeyValue`,
                 [newOrderStatusValue, tupleKeyValue],
@@ -236,7 +236,7 @@ async function updateOrderTable(values) {
         if (newAmountDueValue) {
             try {
             const result = await connection.execute(
-                `UPDATE Order_Place_Market
+                `UPDATE Order_Place_Make
                 SET AmountDue=:newAmountDueValue
                 WHERE OrderNumber=:tupleKeyValue`,
                 [newAmountDueValue, tupleKeyValue],
@@ -256,7 +256,7 @@ async function updateOrderTable(values) {
         if (newOrderDateValue) {
            try {
             const result = await connection.execute(
-                `UPDATE Order_Place_Market
+                `UPDATE Order_Place_Make
                 SET OrderDate=:newOrderDateValue
                 WHERE OrderNumber=:tupleKeyValue`,
                 [newOrderDateValue, tupleKeyValue],
@@ -277,7 +277,7 @@ async function updateOrderTable(values) {
         if (newCustomerIDValue) {
             try {
             const result = await connection.execute(
-                `UPDATE Order_Place_Market
+                `UPDATE Order_Place_Make
                 SET CustomerID=:newCustomerIDValue
                 WHERE OrderNumber=:tupleKeyValue`,
                 [newCustomerIDValue, tupleKeyValue],
@@ -297,7 +297,7 @@ async function updateOrderTable(values) {
         if (newDairyPorductSatisfactoryScoreValue) {
             try {
             const result = await connection.execute(
-                `UPDATE Order_Place_Market
+                `UPDATE Order_Place_Make
                 SET DairyPorductSatisfactoryScore=:newDairyPorductSatisfactoryScoreValue
                 WHERE OrderNumber=:tupleKeyValue`,
                 [newDairyPorductSatisfactoryScoreValue, tupleKeyValue],
@@ -317,7 +317,7 @@ async function updateOrderTable(values) {
         if (newMarketBusinessNumberValue) {
             try {
             const result = await connection.execute(
-                `UPDATE Order_Place_Market
+                `UPDATE Order_Place_Make
                 SET BusinessNumber=:newMarketBusinessNumberValue
                 WHERE OrderNumber=:tupleKeyValue`,
                 [newMarketBusinessNumberValue, tupleKeyValue],

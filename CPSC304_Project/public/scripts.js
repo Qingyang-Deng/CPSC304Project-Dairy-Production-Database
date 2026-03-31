@@ -194,6 +194,9 @@ async function updateOrderTable(event) {
 
     const responseData = await response.json();
     const messageElement = document.getElementById('updateOrderResultMsg');
+    if(messageElement) {
+        messageElement.innerHTML = "";
+    }
 
     responseData.response.forEach(result => {
         if(result.success===false && result.error==="") {
@@ -204,6 +207,7 @@ async function updateOrderTable(event) {
             messageElement.innerHTML += "<br>" + result.attribute + " updated successfully!"
         }
     });
+    fetchTableData();
 }
 
 // Project the selected attributes onto the Market table
@@ -480,4 +484,5 @@ window.onload = function() {
 // You can invoke this after any table-modifying operation to keep consistency.
 function fetchTableData() {
     fetchAndDisplayUsers();
+    fetchAndDisplayOrders();
 }
