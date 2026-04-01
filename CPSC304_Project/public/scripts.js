@@ -12,7 +12,6 @@
  * 
  */
 
-
 // This function checks the database connection and updates its status on the frontend.
 async function checkDbConnection() {
     const statusElem = document.getElementById('dbStatus');
@@ -438,6 +437,65 @@ async function showBrandsAllDairy() {
     });
 }
 
+async function aggregateGroupBy() {
+    const message = document.getElementById("GroupByMsg");
+    const tableElement = document.getElementById("aggregationResultDairy");
+    const tableBody = tableElement.querySelector('tbody');
+    tableBody.innerHTML = '';
+
+    try{
+        const response = await fetch("/aggregate-dairy",{
+            method:'POST'
+        });
+
+        const responseData = await response.json();
+        if (!responseData.success) {
+            message.textContent=responseData.message;
+            return;
+        }
+
+        responseData.data.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML=`<td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td>`;
+            tableBody.appendChild(tr);
+        })
+    } catch(err) {
+        console.error("Error in fetch:",err);
+        message.textContent= "Network or server error!";
+    }
+}
+
+async function aggregateHavingBadMarket() {
+    console.log("FUNCTION CALLED");
+    const message = document.getElementById("FindingResultMsg");
+    const tableElement = document.getElementById("badMarket");
+    const tableBody = tableElement.querySelector("tbody");
+    tableBody.innerHTML='';
+
+    try {
+        const response = await fetch("/aggregate-order-place-make",{
+            method:'POST'
+        });
+        console.log("status:", response.status);
+
+        const responseData = await response.json();
+        if (!responseData.success) {
+            message.textContent="Error:"+responseData.message;
+            return;
+        }
+
+        console.log("responseData:", responseData);
+        responseData.data.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML=`<td>${row[0]}</td><td>${row[1]}</td>`;
+            tableBody.appendChild(tr);
+    })
+    } catch(err) {
+        console.error("Error in fetch:",err);
+        message.textContent= "Network or server error!";
+    }
+}
+
 
 // Counts rows in the demotable.
 // Modify the function accordingly if using different aggregate functions or procedures.
@@ -533,7 +591,6 @@ function createNewRows() {
     return div;
 }
 
-
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
 // Add or remove event listeners based on the desired functionalities.
@@ -555,6 +612,8 @@ window.onload = function() {
     document.getElementById("selectionForm").addEventListener("submit",selectionOnFactory);//*
     document.getElementById("selectionForm").addEventListener("reset",resetSelectionTable);//*
     document.getElementById("addCondition").addEventListener("click",addConditionToContainer);
+    document.getElementById("displayMarketbn").addEventListener("click",aggregateHavingBadMarket);
+    document.getElementById("countbn").addEventListener("click",aggregateGroupBy);
 };
 
 // General function to refresh the displayed table data. 

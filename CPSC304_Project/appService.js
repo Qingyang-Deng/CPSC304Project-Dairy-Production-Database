@@ -154,6 +154,7 @@ async function insertPM2table(dop,prod,ed) {
 async function deleteFarm(l,n) {
     return await withOracleDB(async (connection) => {
         try {
+            console.log("Deleting:", l, n);
             const result = await connection.execute(
                 'DELETE FROM Farm WHERE Location = :l AND Name = :n',
                 {l:l,n:n},
@@ -165,8 +166,8 @@ async function deleteFarm(l,n) {
             }
             return {success: true};
         } catch(err) {
-            console.error(err);
-            return {success: false, error: "Database Error"};
+            console.error(err.message);
+            return {success: false, error: "Database error"};
         }
     });
 }
@@ -200,6 +201,38 @@ async function updateNameDemotable(oldName, newName) {
     }).catch(() => {
         return false;
     });
+}
+
+async function countDairyCattle() {
+    return await withOracleDB(async (connection) => {
+        try {
+            const result = await connection.execute(
+                `SELECT Location,Name,COUNT(ID)
+                FROM DairyCattle_Raise3
+                GROUP BY Location,Name`,
+        );
+        return result.rows;
+        } catch(err){
+            console.error(err);
+            throw new Error("Database query failed.");
+        }
+    })
+}
+async function findBadMarket() {
+    return await withOracleDB(async (connection) => {
+        try {
+            const result = await connection.execute(
+                `SELECT BusinessNumber,AVG(DairyProductSatisfactoryScore)
+                FROM Order_Place_Make
+                GROUP BY BusinessNumber 
+                HAVING AVG(DairyProductSatisfactoryScore) < 60`
+            );
+            return result.rows;
+        } catch(err) {
+            console.error(err);
+            throw new Error("Database query failed.");
+        }
+    })
 }
 
 async function updateOrderTable(values) {
@@ -415,5 +448,7 @@ module.exports = {
     showHighAvgYieldCattle,
     showBrandsAllDairy,
     countDemotable,
-    deleteFarm
+    deleteFarm,
+    findBadMarket,
+    countDairyCattle
 };
