@@ -427,6 +427,82 @@ async function countDemotable() {
     }
 }
 
+// add condition input div when the user clik the addCondition button
+async function addConditionToContainer(event) {
+    event.preventDefault();
+
+    const container = document.getElementById("conditionsContainer");
+    const newRows = createNewRows();
+    container.appendChild(newRows);
+}
+
+let conditionCount = 0;
+function createNewRows() {
+    conditionCount++;
+
+    const div = document.createElement('div');
+    div.className="condition";
+
+    const attrilabel = document.createElement('label');
+    attrilabel.textContent="Attribute:";
+
+    const attri = document.createElement('select');
+    attri.id = `attri_${conditionCount}`;
+    attrilabel.setAttribute("for", attri.id);
+    attri.innerHTML = `<option value="">-- Select Attribute --</option>
+                    <option value="Name"> Name </option>
+                    <option value="Location"> Location </option>
+                    <option value="Brand"> Owner </option>
+                    <option value="MilkSterilizationMethod"> MilkSterilizationMethod </option>
+                    <option value="NumberOfMachine"> NumberOfMachine </option>`;
+
+
+    const oprlabel = document.createElement('label');
+    oprlabel.textContent = "Operator:";
+
+    const opr = document.createElement('select');
+    opr.id = `opr_${conditionCount}`
+     oprlabel.setAttribute("for", opr.id);
+    opr.innerHTML =  `<option value="">-- Operator --</option>
+                    <option value="=">=</option>
+                    <option value=">">&gt;</option>
+                    <option value="<">&lt;</option>`;
+
+
+    const vallabel = document.createElement('label');
+    vallabel.textContent="Value:";
+    const val = document.createElement("input");
+    val.type = "text";
+    val.id = `val_${conditionCount}`;
+    val.placeholder = "Enter value";
+    val.required = true;
+    vallabel.setAttribute("for", val.id);
+
+    const andor = document.createElement('select');
+    andor.className='logic';
+    andor.innerHTML = `<option value="AND">AND</option>
+                    <option value="OR">OR</option>`;
+
+    const remove = document.createElement('button');
+    remove.className = "remove";
+    remove.textContent = "Remove";    
+    remove.type = "button";
+    remove.addEventListener("click", function() {
+    div.remove();
+    });   
+
+    div.appendChild(attrilabel);
+    div.appendChild(attri);
+    div.appendChild(oprlabel);
+    div.appendChild(opr);
+    div.appendChild(vallabel);
+    div.appendChild(val);
+    div.appendChild(andor);
+    div.appendChild(remove);
+
+    return div;
+}
+
 
 // ---------------------------------------------------------------
 // Initializes the webpage functionalities.
@@ -446,8 +522,9 @@ window.onload = function() {
     document.getElementById("showHighestCattleYield").addEventListener("click", showHighestAvgCattle);
     document.getElementById("showBrandsAllType").addEventListener("click", showBrandsAllDairy);
     document.getElementById("deleteFarmForm").addEventListener("submit",deleteFromFarm);
-    document.getElementById("selectionForm").addEventListener("submit",selectionOnFactory);
-    document.getElementById("selectionForm").addEventListener("reset",resetSelectionTable);
+    document.getElementById("selectionForm").addEventListener("submit",selectionOnFactory);//*
+    document.getElementById("selectionForm").addEventListener("reset",resetSelectionTable);//*
+    document.getElementById("addCondition").addEventListener("click",addConditionToContainer);
 };
 
 // General function to refresh the displayed table data. 
