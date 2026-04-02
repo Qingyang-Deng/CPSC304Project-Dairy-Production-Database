@@ -232,6 +232,7 @@ async function projectMarketTable(event) {
     const tableElement = document.getElementById('projectMarketTable');
     const tableBody = tableElement.querySelector('tbody');
     const tableHead = tableElement.querySelector('thead');
+    const message = document.getElementById('projectionMessage');
 
     const response = await fetch('/project-market-table', {
         method: 'POST',
@@ -246,12 +247,16 @@ async function projectMarketTable(event) {
     const responseData = await response.json();
     const marketAttris = responseData.attris;
     const marketContent = responseData.content;
+    const error = responseData.error;
 
     tableBody.innerHTML = '';
     tableHead.innerHTML = '';
 
     if (!marketAttris || !marketContent) {
+        message.innerHTML=error;
         return;
+    } else {
+        message.innerHTML="Projection successfully done!";
     }
 
     const thead = tableHead.insertRow();
