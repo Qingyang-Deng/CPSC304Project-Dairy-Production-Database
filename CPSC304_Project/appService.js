@@ -292,6 +292,11 @@ async function showHighAvgYieldCattle() {
 }
 
 async function showTable(tname) {
+    const allowedTables = ["Factory", "Farm"];
+
+    if (!allowedTables.includes(tname)) {
+        throw new Error("Invalid table name");
+    }
     console.log(tname);
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(`SELECT* FROM ${tname.toUpperCase()}`);
@@ -303,37 +308,38 @@ async function showTable(tname) {
 
 function buildQuery(conditions){
     let query = `SELECT * FROM Factory `;
+    const binds={};
     if (!conditions || conditions.length === 0) {
-        return query;
+        return { query, binds };
     }
 
     query += `WHERE `;
     const clause=[]
+
     conditions.forEach((con,index) => {
         const attri = con.attri;
         const opr = con.opr;
         const val = con.value;
-
+        const bindKey = `val${index}`;
         if (index===0) {
-            clause.push(`${attri} ${opr} '${val}'`);
+            clause.push(`${attri} ${opr} :${bindKey}`);
         } else {
             const prevLogic = conditions[index-1].andor;
-            clause.push(`${prevLogic} ${attri} ${opr} '${val}'`);
+            clause.push(`${prevLogic} ${attri} ${opr} :${bindKey}`);
         }
+        binds[bindKey] = val;
     });
     query += clause.join(' ');
     console.log(query);
-    return query;
+    return { query, binds };
 }
 
 async function selectFactory(body) {
     const conditions = body.conds;
-    const query = buildQuery(conditions);
+    const { query, binds } = buildQuery(conditions);
     return await withOracleDB(async (connection)=> {
         try {
-            const result = await connection.execute(
-                query
-            );
+            const result = await connection.execute(query,binds);
             return result.rows;
         } catch(err) {
             console.error(err);
