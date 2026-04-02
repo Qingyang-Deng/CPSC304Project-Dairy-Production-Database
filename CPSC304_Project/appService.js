@@ -242,134 +242,97 @@ async function updateOrderTable(values) {
     const newAmountDueValue = values.newAmountDue;
     const newOrderDateValue = values.newOrderDate;
     const newCustomerIDValue = values.newCustomerID;
-    const newDairyPorductSatisfactoryScoreValue = values.newDairyPorductSatisfactoryScore;
+    const newDairyProductSatisfactoryScoreValue = values.newDairyPorductSatisfactoryScore;
     const newMarketBusinessNumberValue = values.newMarketBusinessNumber;
     const response = [];
 
+    if (newOrderStatusValue) {
+        response.push(await updateOrderHelper(tupleKeyValue, "OrderStatus", newOrderStatusValue));
+    }
+    if (newAmountDueValue) {
+        response.push(await updateOrderHelper(tupleKeyValue, "AmountDue", newAmountDueValue));
+    }
+    if (newOrderDateValue) {
+        response.push(await updateOrderHelper(tupleKeyValue, "OrderDate", newOrderDateValue));
+    }
+    if (newCustomerIDValue) {
+        response.push(await updateOrderHelper(tupleKeyValue, "CustomerID", newCustomerIDValue));
+    }
+    if (newDairyProductSatisfactoryScoreValue) {
+        response.push(await updateOrderHelper(tupleKeyValue, "DairyProductSatisfactoryScore", newDairyProductSatisfactoryScoreValue));
+    }
+    if (newMarketBusinessNumberValue) {
+        response.push(await updateOrderHelper(tupleKeyValue, "BusinessNumber", newMarketBusinessNumberValue));
+    }
+
+    return response;
+
+}
+
+async function updateOrderHelper(key, attriName, newValue) {
+    let result;
+    let affectedRows;
+    let error;
+    let response = {};
     await withOracleDB(async (connection) => {
-        if (newOrderStatusValue) {
             try {
-            const result = await connection.execute(
-                `UPDATE Order_Place_Make
-                SET OrderStatus=:newOrderStatusValue
-                WHERE OrderNumber=:tupleKeyValue`,
-                [newOrderStatusValue, tupleKeyValue],
-                { autoCommit: true }
-            );
-            response.push({attribute: "OrderStatus",
-                            success: result.rowsAffected && result.rowsAffected > 0,
-                            error: ""
-                });
+                if(attriName=="OrderDate") {
+                    result = await connection.execute(
+                        `UPDATE Order_Place_Make
+                        SET ${attriName}=TO_DATE(:newValue, 'YYYY-MM-DD')
+                        WHERE OrderNumber=:key`,
+                        [newValue, key],
+                        { autoCommit: true }
+                    );
+                } else {
+                    result = await connection.execute(
+                        `UPDATE Order_Place_Make
+                        SET ${attriName}=:newValue
+                        WHERE OrderNumber=:key`,
+                        [newValue, key],
+                        { autoCommit: true }
+                    );
+                }
+            affectedRows=result.rowsAffected;
+            error="";
             } catch(err) {
-            response.push({attribute: "OrderStatus",
-                        success: false,
-                            error: err.message
-            });
-        }}});
-    await withOracleDB(async (connection) => {
-        if (newAmountDueValue) {
-            try {
-            const result = await connection.execute(
-                `UPDATE Order_Place_Make
-                SET AmountDue=:newAmountDueValue
-                WHERE OrderNumber=:tupleKeyValue`,
-                [newAmountDueValue, tupleKeyValue],
-                { autoCommit: true }
-            );
-            response.push({attribute: "AmountDue",
-                            success: result.rowsAffected && result.rowsAffected > 0,
-                               error: ""
-                });
-        } catch(err) {
-            response.push({attribute: "AmountDue",
-                        success: false,
-                            error: err.message
-            });
-        }}});
-    await withOracleDB(async (connection) => {       
-        if (newOrderDateValue) {
-           try {
-            const result = await connection.execute(
-                `UPDATE Order_Place_Make
-                SET OrderDate=:newOrderDateValue
-                WHERE OrderNumber=:tupleKeyValue`,
-                [newOrderDateValue, tupleKeyValue],
-                { autoCommit: true }
-            );
-            response.push({attribute: "OrderDate",
-                            success: result.rowsAffected && result.rowsAffected > 0,
-                               error: ""
-                });
-        } catch(err) {
-            response.push({attribute: "OrderDate",
-                        success: false,
-                            error: err.message
-            });
+            affectedRows=0;
+            error=err.errorNum;
+            }
+        });
+
+    if(affectedRows===0) {
+        if(!error) {
+            response={
+                attribute: attriName,
+                success: false,
+                error: String(attriName) + " can not be updated because the order does not exist"
+            };
+        } else {
+            if (error===2291) {
+                response={
+                    attribute: attriName,
+                    success: false,
+                    error: String(attriName) + " can not be updated because the referenced " + String(attriName) + " does not exist"
+                };
+            } else {
+                response={
+                    attribute: attriName,
+                    success: false,
+                    error: "error in updating " + String(attriName)
+                };
+            }
         }
-    }});
-    await withOracleDB(async (connection) => {  
-        if (newCustomerIDValue) {
-            try {
-            const result = await connection.execute(
-                `UPDATE Order_Place_Make
-                SET CustomerID=:newCustomerIDValue
-                WHERE OrderNumber=:tupleKeyValue`,
-                [newCustomerIDValue, tupleKeyValue],
-                { autoCommit: true }
-            );
-            response.push({attribute: "CustomerID",
-                            success: result.rowsAffected && result.rowsAffected > 0,
-                               error: ""
-                });
-            } catch(err) {
-            response.push({attribute: "CustomerID",
-                            success: false,
-                            error: err.message
-            });
-        }}});
-    await withOracleDB(async (connection) => {
-        if (newDairyPorductSatisfactoryScoreValue) {
-            try {
-            const result = await connection.execute(
-                `UPDATE Order_Place_Make
-                SET DairyPorductSatisfactoryScore=:newDairyPorductSatisfactoryScoreValue
-                WHERE OrderNumber=:tupleKeyValue`,
-                [newDairyPorductSatisfactoryScoreValue, tupleKeyValue],
-                { autoCommit: true }
-            );
-            response.push({attribute: "DairyPorductSatisfactoryScore",
-                        success: result.rowsAffected && result.rowsAffected > 0,
-                               error: ""
-                });
-            } catch(err) {
-            response.push({attribute: "DairyPorductSatisfactoryScore",
-                            success: false,
-                            error: err.message
-            });
-        }}});
-    await withOracleDB(async (connection) => {
-        if (newMarketBusinessNumberValue) {
-            try {
-            const result = await connection.execute(
-                `UPDATE Order_Place_Make
-                SET BusinessNumber=:newMarketBusinessNumberValue
-                WHERE OrderNumber=:tupleKeyValue`,
-                [newMarketBusinessNumberValue, tupleKeyValue],
-                { autoCommit: true }
-            );
-            response.push({attribute: "BusinessNumber",
-                                success: result.rowsAffected && result.rowsAffected > 0,
-                               error: ""
-                });
-            } catch(err) {
-            response.push({attribute: "BusinessNumber",
-                            success: false,
-                            error: err.message
-            });
-        }}});
-
-        return response;
-
+    } else {
+        response={
+            attribute: attriName,
+            success: true,
+            error: ""
+        };
+    }
+    
+    return response;
+    
 }
 
 async function showHighAvgYieldCattle() {
@@ -443,14 +406,25 @@ async function selectFactory(body) {
 async function projectMarketTable(attributesToProject) {
     const attrisToProject = attributesToProject.join(', ');
 
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
+    let response = {};
+
+    if(attributesToProject.length===0) {
+        response = {error:"Please select an attribute to project"};
+        return response;
+    }
+    
+    await withOracleDB(async (connection) => {
+        try {
+            const result = await connection.execute(
             `SELECT ${attrisToProject} FROM Market`
         );
-        return result;
-    }).catch(() => {
-        return {};
+        response = { ...result, error:"" };
+    } catch(err) {
+        response = {error:"Error in projection"};
+    }
     });
+
+    return response;
 }
 
 async function joinLabs(lab1Attri, lab2Attri) {

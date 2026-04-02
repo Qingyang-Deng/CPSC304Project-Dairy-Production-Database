@@ -78,12 +78,14 @@ router.post('/project-market-table', async (req, res) => {
     if (responseData && responseData.rows && responseData.metaData) {
         res.json({
             attris: responseData.metaData,
-            content: responseData.rows
+            content: responseData.rows, 
+            error: responseData.error
         });
     } else {
         res.json({
             attriss: [],
-            content: []
+            content: [],
+            error: responseData.error
         });
     }
 });

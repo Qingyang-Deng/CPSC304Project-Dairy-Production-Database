@@ -197,11 +197,18 @@ async function updateOrderTable(event) {
         messageElement.innerHTML = "";
     }
 
+    // responseData.response.forEach(result => {
+    //     if(result.success===false && result.error==="") {
+    //         messageElement.innerHTML += "<br>" + result.attribute + " not updated!";
+    //     } else if (result.success===false && result.error) {
+    //         messageElement.innerHTML += "<br>Error in updating "+result.attribute+" with error message: " + result.error;
+    //     } else {
+    //         messageElement.innerHTML += "<br>" + result.attribute + " updated successfully!"
+    //     }
+    // });
     responseData.response.forEach(result => {
-        if(result.success===false && result.error==="") {
-            messageElement.innerHTML += "<br>" + result.attribute + " not updated!";
-        } else if (result.success===false && result.error) {
-            messageElement.innerHTML += "<br>Error in updating "+result.attribute+" with error message: " + result.error;
+        if(result.success===false) {
+            messageElement.innerHTML += "<br>" + result.error;
         } else {
             messageElement.innerHTML += "<br>" + result.attribute + " updated successfully!"
         }
@@ -225,6 +232,7 @@ async function projectMarketTable(event) {
     const tableElement = document.getElementById('projectMarketTable');
     const tableBody = tableElement.querySelector('tbody');
     const tableHead = tableElement.querySelector('thead');
+    const message = document.getElementById('projectionMessage');
 
     const response = await fetch('/project-market-table', {
         method: 'POST',
@@ -239,12 +247,16 @@ async function projectMarketTable(event) {
     const responseData = await response.json();
     const marketAttris = responseData.attris;
     const marketContent = responseData.content;
+    const error = responseData.error;
 
     tableBody.innerHTML = '';
     tableHead.innerHTML = '';
 
     if (!marketAttris || !marketContent) {
+        message.innerHTML=error;
         return;
+    } else {
+        message.innerHTML="Projection successfully done!";
     }
 
     const thead = tableHead.insertRow();
