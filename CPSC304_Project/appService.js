@@ -137,13 +137,14 @@ async function insertPM2table(dop,prod,ed) {
                 return { success: false, error: "ProductionLineID does not exist" };
             }
             if (err.errorNum === 1) {
-                if (err.message.includes("PK_PRODUCT_MANUFACT2")) {
-                    return { success: false, error: "Primary key already exists" };
-                } else if (err.message.includes("UK_PRODUCT_MANUFACT2")) {
-                    return { success: false, error: "Unique key already exists" };
-                } else {
-                    return { success: false, error: "Unique constraint violated" };
-                }
+                // if (err.message.includes("PK_PRODUCT_MANUFACT2")) {
+                //     return { success: false, error: "Primary key (DateOfProduction, ProductionLineID) already exists" };
+                // } else if (err.message.includes("UK_PRODUCT_MANUFACT2")) {
+                //     return { success: false, error: "Unique key (ProductionLineID, ExpiryDate) already exists" };
+                // } else {
+                //     return { success: false, error: "Unique constraint violated" };
+                // }
+                return { success: false, error: "Duplicate entry: primary key (DateOfProduction, ProductionLineID) or unique constraint (ProductionLineID, ExpiryDate) violated" };
             }
 
             return { success: false, error: "Database error"};
