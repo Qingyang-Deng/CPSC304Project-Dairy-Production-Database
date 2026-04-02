@@ -332,14 +332,14 @@ async function selectionOnFactory(event){
         });
 
         const responseData = await response.json();
-        if (!response.success) {
+        if (!responseData.success) {
             message.textContent="Error:"+responseData.message;
             return;
         }
 
         responseData.data.forEach(row => {
             const tr = document.createElement('tr');
-            tr.innerHTML = `<td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td><td>${row[4]}</td>}`;
+            tr.innerHTML = `<td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td><td>${row[4]}</td>`;
             tableBody.appendChild(tr);
         })
     } catch (err) {
@@ -571,7 +571,7 @@ function createNewRows() {
     oprlabel.textContent = "Operator:";
 
     const opr = document.createElement('select');
-    attri.className = "operator";
+    opr.className = "operator";
     opr.id = `opr_${conditionCount}`
     oprlabel.setAttribute("for", opr.id);
     opr.innerHTML =  `<option value="">-- Operator --</option>

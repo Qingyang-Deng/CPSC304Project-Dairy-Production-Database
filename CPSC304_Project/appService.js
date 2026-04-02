@@ -388,6 +388,46 @@ async function countDemotable() {
         return -1;
     });
 }
+function buildQuery(conditions){
+    let query = `SELECT * FROM Factory `;
+    if (!conditions || conditions.length === 0) {
+        return query;
+    }
+
+    query += `WHERE `;
+    const clause=[]
+    conditions.forEach((con,index) => {
+        const attri = con.attri;
+        const opr = con.opr;
+        const val = con.value;
+
+        if (index===0) {
+            clause.push(`${attri} ${opr} '${val}'`);
+        } else {
+            const prevLogic = conditions[index-1].andor;
+            clause.push(`${prevLogic} ${attri} ${opr} '${val}'`);
+        }
+    });
+    query += clause.join(' ');
+    console.log(query);
+    return query;
+}
+
+async function selectFactory(body) {
+    const conditions = body.conds;
+    const query = buildQuery(conditions);
+    return await withOracleDB(async (connection)=> {
+        try {
+            const result = await connection.execute(
+                query
+            );
+            return result.rows;
+        } catch(err) {
+            console.error(err);
+            throw new Error("Database query failed.")
+        }
+    })
+}
 
 async function projectMarketTable(attributesToProject) {
     const attrisToProject = attributesToProject.join(', ');
@@ -450,5 +490,6 @@ module.exports = {
     countDemotable,
     deleteFarm,
     findBadMarket,
-    countDairyCattle
+    countDairyCattle,
+    selectFactory
 };
