@@ -381,6 +381,16 @@ async function showHighAvgYieldCattle() {
     });
 }
 
+async function showTable(tname) {
+    console.log(tname);
+    return await withOracleDB(async (connection) => {
+        const result = await connection.execute(`SELECT* FROM ${tname.toUpperCase()}`);
+        return result.rows;
+    }).catch(() => {
+        return [];
+    });
+}
+
 async function countDemotable() {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute('SELECT Count(*) FROM DEMOTABLE');
@@ -492,5 +502,6 @@ module.exports = {
     deleteFarm,
     findBadMarket,
     countDairyCattle,
-    selectFactory
+    selectFactory,
+    showTable
 };

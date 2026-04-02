@@ -34,6 +34,13 @@ router.post("/initiate-demotable", async (req, res) => {
     }
 });
 
+router.post("/show-table", async (req,res) => {
+    const {TableName} = req.body;
+    console.log("req.body:", req.body);
+    const data = await appService.showTable(TableName);
+    res.json({data});
+})
+
 router.post("/insert-productManufact2table", async (req, res) => {
     const {DateOfProduction, ProductionLineID,ExpiryDate} = req.body;
     const insertResult = await appService.insertPM2table(DateOfProduction,ProductionLineID,ExpiryDate);

@@ -50,11 +50,21 @@
     <br><hr><br> <!-- ========================================================================= -->
 
     <h2> Insert Values into Product_Manufact2 </h2>
+    <table id="Product_Manufact2Display" border="1">
+        <thead>
+            <th>DateOfProduction</th>
+            <th>ProductionLineID</th>
+            <th>ExpiryDate</th>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
     <form id="insertProduct_Manufact2">
         DateOfProduction: <input type="date" id="insertDateOfProduction" placeholder="Enter DateOfProduction" required> <br><br>
         ProductionLineID: <input type="number" id="insertProductionLineID" placeholder="Enter Existing ProductionLineID" step="1" required> <br><br>
         ExpiryDate: <input type="date" id="insertExpiryDate" placeholder="Enter ExpiryDate" required> <br><br>
         <button type="submit"> insert </button> <br>
+        <button type="button" id="showPM2">Show Product_Manufact2</button>
     </form>
     <div id="insertResultMsg"></div>
 
@@ -170,7 +180,17 @@
     <br><hr><br> <!-- ========================================================================= -->
 
     <h2>Delete on Farm Table</h2>
-    <br>
+    <table id="FarmDisplay" border="1">
+        <thead>
+            <th>Location</th>
+            <th>Name</th>
+            <th>Owner</th>
+            <th>FarmingMethod</th>
+            <th>PastureArea</th>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
     <p> Enter the Location and Name of the Farm to Delete: </p>
     <form id="deleteFarmForm">
         <label for="LocationToDelete">Location:</label>
@@ -180,6 +200,7 @@
         <input type="text" id="NameToDelete" placeholder="Enter Name" required> <br><br>
 
         <button type="submit"> Submit </button>
+        <button type="button" id="showFarm"> Show Farm </button>
     </form>
     <br>
     <div id="deleteResultMsg"></div>

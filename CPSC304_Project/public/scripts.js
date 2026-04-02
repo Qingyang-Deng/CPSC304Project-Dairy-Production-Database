@@ -559,6 +559,36 @@ async function resetSelectionTable() {
     });
 }
 
+async function showTable(tname) {
+    fetchTableData();
+    const tid = tname+"Display";
+    const tableElement = document.getElementById(tid);
+    const tbody = tableElement.querySelector('tbody');
+    tbody.innerHTML='';
+
+    const response = await fetch("/show-table",{
+        method:'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            TableName: tname,
+        })
+    });
+
+    const responseData = await response.json();
+    responseData.data.forEach(row => {
+        const tr = document.createElement('tr');
+        row.forEach(cell => {
+            const td = document.createElement('td');
+            td.textContent = cell;
+            tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+    })
+
+}
+
 function createNewRows() {
 
     const div = document.createElement('div');
@@ -636,6 +666,8 @@ window.onload = function() {
     // document.getElementById("countDemotable").addEventListener("click", countDemotable);
 
     document.getElementById('insertProduct_Manufact2').addEventListener("submit",insertProductManufact2table);
+    document.getElementById('showPM2').addEventListener('click',() => {showTable("Product_Manufact2")});
+    document.getElementById("showFarm").addEventListener('click',() => {showTable("Farm")});
     document.getElementById("updateOrder").addEventListener("submit", updateOrderTable);
     document.getElementById("submitProjection").addEventListener("click", projectMarketTable);
     document.getElementById("submitJoin").addEventListener("click", joinTables);
