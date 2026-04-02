@@ -292,6 +292,11 @@ async function showHighAvgYieldCattle() {
 }
 
 async function showTable(tname) {
+    const allowedTables = ["Factory", "Farm"];
+
+    if (!allowedTables.includes(tname)) {
+        throw new Error("Invalid table name");
+    }
     console.log(tname);
     return await withOracleDB(async (connection) => {
         const result = await connection.execute(`SELECT* FROM ${tname.toUpperCase()}`);
