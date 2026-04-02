@@ -418,6 +418,15 @@ VALUES(1004, 'Cancelled', 0.00, DATE '2026-03-04', 2, 0,'268439517');
 INSERT
 INTO Order_Place_Make(OrderNumber, OrderStatus, AmountDue, OrderDate, CustomerID, DairyProductSatisfactoryScore, BusinessNumber)
 VALUES(1005, 'Completed', 120.99, DATE '2026-03-05',1,10,'748205913');
+INSERT
+INTO Order_Place_Make(OrderNumber, OrderStatus, AmountDue, OrderDate, CustomerID, DairyProductSatisfactoryScore, BusinessNumber)
+VALUES(1006, 'Completed', 120.99, DATE '2026-03-05',1,70,'748204914');
+INSERT
+INTO Order_Place_Make(OrderNumber, OrderStatus, AmountDue, OrderDate, CustomerID, DairyProductSatisfactoryScore, BusinessNumber)
+VALUES(1007, 'Completed', 120.99, DATE '2026-03-07',1,75,'748204916');
+INSERT
+INTO Order_Place_Make(OrderNumber, OrderStatus, AmountDue, OrderDate, CustomerID, DairyProductSatisfactoryScore, BusinessNumber)
+VALUES(1008, 'Cancelled', 121.1, DATE '2026-03-01',1,59,'748204914');
 
 INSERT
 INTO ConsumableDairyProduct_TransportTo_Contain(ID, BusinessNumber, OrderNumber)
