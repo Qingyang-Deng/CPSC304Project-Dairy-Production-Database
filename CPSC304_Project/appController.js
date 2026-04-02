@@ -48,8 +48,8 @@ router.post("/insert-productManufact2table", async (req, res) => {
 });
 
 router.post('/delete-farm', async (req,res) => {
-    //const {Location,Name} = req.body;
-    const deleteResult = await appService.deleteFarm(req.body);
+    const {Location,Name} = req.body;
+    const deleteResult = await appService.deleteFarm(Location,Name);
     if (deleteResult.success) {
         res.json({success: true});
     } else {
@@ -80,6 +80,36 @@ router.post('/project-market-table', async (req, res) => {
         });
     }
 });
+
+router.post("/select-on-factory", async(req,res) => {
+    try {
+        const data = await appService.selectFactory(req.body);
+        res.json({success: true,data});
+    } catch(err) {
+        console.error("Error in router",err.message);
+        res.status(500).json({success:false,message:err.message});
+    }
+})
+
+router.post("/aggregate-dairy", async(req,res)=> {
+    try {
+        const data = await appService.countDairyCattle();
+        res.json({success:true,data});
+    } catch(err) {
+        console.error("Error in router",err.message);
+        res.status(500).json({success:false, message:err.message});
+    }
+})
+
+router.post("/aggregate-order-place-make", async (req,res) => {
+    try {
+        const data = await appService.findBadMarket();
+        res.json({success:true, data});
+    } catch(err) {
+        console.error("Error in router:", err.message);
+        res.status(500).json({ success: false, message: err.message });
+    }
+})
 
 router.post('/join-Lab1-And-Lab2', async (req, res) => {
     const { lab1Attri, lab2Attri } = req.body

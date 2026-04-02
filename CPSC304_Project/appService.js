@@ -137,13 +137,14 @@ async function insertPM2table(dop,prod,ed) {
                 return { success: false, error: "ProductionLineID does not exist" };
             }
             if (err.errorNum === 1) {
-                if (err.message.includes("PK_PRODUCT_MANUFACT2")) {
-                    return { success: false, error: "Primary key already exists" };
-                } else if (err.message.includes("UK_PRODUCT_MANUFACT2")) {
-                    return { success: false, error: "Unique key already exists" };
-                } else {
-                    return { success: false, error: "Unique constraint violated" };
-                }
+                // if (err.message.includes("PK_PRODUCT_MANUFACT2")) {
+                //     return { success: false, error: "Primary key (DateOfProduction, ProductionLineID) already exists" };
+                // } else if (err.message.includes("UK_PRODUCT_MANUFACT2")) {
+                //     return { success: false, error: "Unique key (ProductionLineID, ExpiryDate) already exists" };
+                // } else {
+                //     return { success: false, error: "Unique constraint violated" };
+                // }
+                return { success: false, error: "Duplicate entry: primary key (DateOfProduction, ProductionLineID) or unique constraint (ProductionLineID, ExpiryDate) violated" };
             }
 
             return { success: false, error: "Database error"};
@@ -154,6 +155,7 @@ async function insertPM2table(dop,prod,ed) {
 async function deleteFarm(l,n) {
     return await withOracleDB(async (connection) => {
         try {
+            console.log("Deleting:", l, n);
             const result = await connection.execute(
                 'DELETE FROM Farm WHERE Location = :l AND Name = :n',
                 {l:l,n:n},
@@ -165,8 +167,8 @@ async function deleteFarm(l,n) {
             }
             return {success: true};
         } catch(err) {
-            console.error(err);
-            return {success: false, error: "Database Error"};
+            console.error(err.message);
+            return {success: false, error: "Database error"};
         }
     });
 }
@@ -200,6 +202,38 @@ async function updateNameDemotable(oldName, newName) {
     }).catch(() => {
         return false;
     });
+}
+
+async function countDairyCattle() {
+    return await withOracleDB(async (connection) => {
+        try {
+            const result = await connection.execute(
+                `SELECT Location,Name,COUNT(ID)
+                FROM DairyCattle_Raise3
+                GROUP BY Location,Name`,
+        );
+        return result.rows;
+        } catch(err){
+            console.error(err);
+            throw new Error("Database query failed.");
+        }
+    })
+}
+async function findBadMarket() {
+    return await withOracleDB(async (connection) => {
+        try {
+            const result = await connection.execute(
+                `SELECT BusinessNumber,AVG(DairyProductSatisfactoryScore)
+                FROM Order_Place_Make
+                GROUP BY BusinessNumber 
+                HAVING AVG(DairyProductSatisfactoryScore) < 60`
+            );
+            return result.rows;
+        } catch(err) {
+            console.error(err);
+            throw new Error("Database query failed.");
+        }
+    })
 }
 
 // async function updateOrderTable(values) {
@@ -454,6 +488,46 @@ async function countDemotable() {
         return -1;
     });
 }
+function buildQuery(conditions){
+    let query = `SELECT * FROM Factory `;
+    if (!conditions || conditions.length === 0) {
+        return query;
+    }
+
+    query += `WHERE `;
+    const clause=[]
+    conditions.forEach((con,index) => {
+        const attri = con.attri;
+        const opr = con.opr;
+        const val = con.value;
+
+        if (index===0) {
+            clause.push(`${attri} ${opr} '${val}'`);
+        } else {
+            const prevLogic = conditions[index-1].andor;
+            clause.push(`${prevLogic} ${attri} ${opr} '${val}'`);
+        }
+    });
+    query += clause.join(' ');
+    console.log(query);
+    return query;
+}
+
+async function selectFactory(body) {
+    const conditions = body.conds;
+    const query = buildQuery(conditions);
+    return await withOracleDB(async (connection)=> {
+        try {
+            const result = await connection.execute(
+                query
+            );
+            return result.rows;
+        } catch(err) {
+            console.error(err);
+            throw new Error("Database query failed.")
+        }
+    })
+}
 
 async function projectMarketTable(attributesToProject) {
     const attrisToProject = attributesToProject.join(', ');
@@ -514,5 +588,8 @@ module.exports = {
     showHighAvgYieldCattle,
     showBrandsAllDairy,
     countDemotable,
-    deleteFarm
+    deleteFarm,
+    findBadMarket,
+    countDairyCattle,
+    selectFactory
 };
