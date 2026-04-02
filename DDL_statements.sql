@@ -305,6 +305,7 @@ VALUES (1.08, 27.91, 1.40, 1);
 INSERT
 INTO Milk_Produce_IsSendTo1(CalciumContent, ProteinContent, PotassiumContent, NutritionLevel)
 VALUES (1.10, 29.81, 1.45, 2);
+INSERT
 INTO Milk_Produce_IsSendTo1(CalciumContent, ProteinContent, PotassiumContent, NutritionLevel)
 VALUES (1.05, 26.83, 1.39, 1);
 INSERT
@@ -326,11 +327,12 @@ VALUES (7, DATE '2025-05-23', 1.08, 27.91, 1.40, 'Golden Plains Dairy Plant', '5
 INSERT
 INTO Milk_Produce_IsSendTo2(ID, DateOfCollection, CalciumContent, ProteinContent, PotassiumContent, Name, Location, Yield)
 VALUES (8, DATE '2026-01-31', 1.10, 29.81, 1.45, 'Silver Creek Dairy Production Facility', '1245 Farmstead Way, Truro, NS, B2N 5G4', 31.24);
-INTO Milk_Produce_IsSendTo2(ID, DateOfCollection, CalciumContent, ProteinContent, PotassiumContent, Name, Location, Yield)
-VALUES (7, DATE '2025-05-23', 1.05, 26.83, 1.39, 'Golden Plains Dairy Plant', '567 Country Road 12, Winkler, MB, R6W 1K5', 26.08);
 INSERT
 INTO Milk_Produce_IsSendTo2(ID, DateOfCollection, CalciumContent, ProteinContent, PotassiumContent, Name, Location, Yield)
-VALUES (8, DATE '2026-01-31', 1.11, 25.98, 1.43, 'Silver Creek Dairy Production Facility', '1245 Farmstead Way, Truro, NS, B2N 5G4', 31.24);
+VALUES (7, DATE '2025-05-21', 1.05, 26.83, 1.39, 'Golden Plains Dairy Plant', '567 Country Road 12, Winkler, MB, R6W 1K5', 26.08);
+INSERT
+INTO Milk_Produce_IsSendTo2(ID, DateOfCollection, CalciumContent, ProteinContent, PotassiumContent, Name, Location, Yield)
+VALUES (8, DATE '2026-01-29', 1.11, 25.98, 1.43, 'Silver Creek Dairy Production Facility', '1245 Farmstead Way, Truro, NS, B2N 5G4', 31.24);
 
 INSERT
 INTO Product_Manufact1(ProductionLineID, Type)
@@ -449,13 +451,13 @@ INTO Order_Place_Make(OrderNumber, OrderStatus, AmountDue, OrderDate, CustomerID
 VALUES(1005, 'Completed', 120.99, DATE '2026-03-05',1,10,'748205913');
 INSERT
 INTO Order_Place_Make(OrderNumber, OrderStatus, AmountDue, OrderDate, CustomerID, DairyProductSatisfactoryScore, BusinessNumber)
-VALUES(1006, 'Completed', 120.99, DATE '2026-03-05',1,70,'748204914');
+VALUES(1006, 'Completed', 120.99, DATE '2026-03-05',1,70,'748205913');
 INSERT
 INTO Order_Place_Make(OrderNumber, OrderStatus, AmountDue, OrderDate, CustomerID, DairyProductSatisfactoryScore, BusinessNumber)
-VALUES(1007, 'Completed', 120.99, DATE '2026-03-07',1,75,'748204916');
+VALUES(1007, 'Completed', 120.99, DATE '2026-03-07',1,75,'104829375');
 INSERT
 INTO Order_Place_Make(OrderNumber, OrderStatus, AmountDue, OrderDate, CustomerID, DairyProductSatisfactoryScore, BusinessNumber)
-VALUES(1008, 'Cancelled', 121.1, DATE '2026-03-01',1,59,'748204914');
+VALUES(1008, 'Cancelled', 121.1, DATE '2026-03-01',1,59,'316759284');
 
 INSERT
 INTO ConsumableDairyProduct_TransportTo_Contain(ID, BusinessNumber, OrderNumber)
