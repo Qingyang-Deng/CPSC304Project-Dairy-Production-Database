@@ -15,23 +15,9 @@ router.get('/check-db-connection', async (req, res) => {
     }
 });
 
-router.get('/demotable', async (req, res) => {
-    const tableContent = await appService.fetchDemotableFromDb();
-    res.json({data: tableContent});
-});
-
 router.get('/ordertable', async (req, res) => {
     const tableContent = await appService.displayOrderTable();
     res.json({data: tableContent});
-});
-
-router.post("/initiate-demotable", async (req, res) => {
-    const initiateResult = await appService.initiateDemotable();
-    if (initiateResult) {
-        res.json({ success: true });
-    } else {
-        res.status(500).json({ success: false });
-    }
 });
 
 router.post("/show-table", async (req,res) => {
@@ -145,21 +131,6 @@ router.get('/show-brands-all-dairy', async (req, res) => {
     const brandsAllDairy = await appService.showBrandsAllDairy();
     res.json({data: brandsAllDairy});
 })
-
-router.get('/count-demotable', async (req, res) => {
-    const tableCount = await appService.countDemotable();
-    if (tableCount >= 0) {
-        res.json({ 
-            success: true,  
-            count: tableCount
-        });
-    } else {
-        res.status(500).json({ 
-            success: false, 
-            count: tableCount
-        });
-    }
-});
 
 
 module.exports = router;

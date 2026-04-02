@@ -76,41 +76,12 @@ async function testOracleConnection() {
     });
 }
 
-async function fetchDemotableFromDb() {
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT * FROM DEMOTABLE');
-        return result.rows;
-    }).catch(() => {
-        return [];
-    });
-}
-
 async function displayOrderTable() {
     return await withOracleDB(async (connection) => {
         const result = await connection.execute('SELECT * FROM Order_Place_Make');
         return result.rows;
     }).catch(() => {
         return [];
-    });
-}
-
-async function initiateDemotable() {
-    return await withOracleDB(async (connection) => {
-        try {
-            await connection.execute(`DROP TABLE DEMOTABLE`);
-        } catch(err) {
-            console.log('Table might not exist, proceeding to create...');
-        }
-
-        const result = await connection.execute(`
-            CREATE TABLE DEMOTABLE (
-                id NUMBER PRIMARY KEY,
-                name VARCHAR2(20)
-            )
-        `);
-        return true;
-    }).catch(() => {
-        return false;
     });
 }
 
@@ -137,13 +108,6 @@ async function insertPM2table(dop,prod,ed) {
                 return { success: false, error: "ProductionLineID does not exist" };
             }
             if (err.errorNum === 1) {
-                // if (err.message.includes("PK_PRODUCT_MANUFACT2")) {
-                //     return { success: false, error: "Primary key (DateOfProduction, ProductionLineID) already exists" };
-                // } else if (err.message.includes("UK_PRODUCT_MANUFACT2")) {
-                //     return { success: false, error: "Unique key (ProductionLineID, ExpiryDate) already exists" };
-                // } else {
-                //     return { success: false, error: "Unique constraint violated" };
-                // }
                 return { success: false, error: "Duplicate entry: primary key (DateOfProduction, ProductionLineID) or unique constraint (ProductionLineID, ExpiryDate) violated" };
             }
 
@@ -172,23 +136,6 @@ async function deleteFarm(l,n) {
         }
     });
 }
-        // const result = await connection.execute(
-        //     `INSERT
-        //     INTO Product_Manufact2 (DateOfProduction, ProductionLineID, ExpiryDate) 
-        //     VALUES (
-        //         TO_DATE(:dop, 'YYYY-MM-DD'),
-        //         :prod,
-        //         TO_DATE(:ed, 'YYYY-MM-DD')
-        //     )`,
-        //     [dop,prod,ed],
-        //     { autoCommit: true }
-        // );
-
-       // return result.rowsAffected && result.rowsAffected > 0;
-    // }).catch(() => {
-    //     return false;
-//     });
-// }
 
 async function updateNameDemotable(oldName, newName) {
     return await withOracleDB(async (connection) => {
@@ -354,14 +301,6 @@ async function showTable(tname) {
     });
 }
 
-async function countDemotable() {
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT Count(*) FROM DEMOTABLE');
-        return result.rows[0][0];
-    }).catch(() => {
-        return -1;
-    });
-}
 function buildQuery(conditions){
     let query = `SELECT * FROM Factory `;
     if (!conditions || conditions.length === 0) {
@@ -462,9 +401,7 @@ async function showBrandsAllDairy() {
 
 module.exports = {
     testOracleConnection,
-    fetchDemotableFromDb,
     displayOrderTable,
-    initiateDemotable, 
     insertPM2table, 
     updateNameDemotable, 
     updateOrderTable,
@@ -472,7 +409,6 @@ module.exports = {
     joinLabs,
     showHighAvgYieldCattle,
     showBrandsAllDairy,
-    countDemotable,
     deleteFarm,
     findBadMarket,
     countDairyCattle,

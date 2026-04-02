@@ -35,32 +35,6 @@ async function checkDbConnection() {
     });
 }
 
-// Fetches data from the demotable and displays it.
-async function fetchAndDisplayUsers() {
-    const tableElement = document.getElementById('demotable');
-    const tableBody = tableElement.querySelector('tbody');
-
-    const response = await fetch('/demotable', {
-        method: 'GET'
-    });
-
-    const responseData = await response.json();
-    const demotableContent = responseData.data;
-
-    // Always clear old, already fetched data before new fetching process.
-    if (tableBody) {
-        tableBody.innerHTML = '';
-    }
-
-    demotableContent.forEach(user => {
-        const row = tableBody.insertRow();
-        user.forEach((field, index) => {
-            const cell = row.insertCell(index);
-            cell.textContent = field;
-        });
-    });
-}
-
 // Fetches data from the ordertable and displays it.
 async function fetchAndDisplayOrders() {
     const tableElement = document.getElementById('Ordertable');
@@ -85,22 +59,6 @@ async function fetchAndDisplayOrders() {
             cell.textContent = field;
         });
     });
-}
-
-// This function resets or initializes the demotable.
-async function resetDemotable() {
-    const response = await fetch("/initiate-demotable", {
-        method: 'POST'
-    });
-    const responseData = await response.json();
-
-    if (responseData.success) {
-        const messageElement = document.getElementById('resetResultMsg');
-        messageElement.textContent = "demotable initiated successfully!";
-        fetchTableData();
-    } else {
-        alert("Error initiating table!");
-    }
 }
 
 // Inserts new records into the demotable.
@@ -197,15 +155,6 @@ async function updateOrderTable(event) {
         messageElement.innerHTML = "";
     }
 
-    // responseData.response.forEach(result => {
-    //     if(result.success===false && result.error==="") {
-    //         messageElement.innerHTML += "<br>" + result.attribute + " not updated!";
-    //     } else if (result.success===false && result.error) {
-    //         messageElement.innerHTML += "<br>Error in updating "+result.attribute+" with error message: " + result.error;
-    //     } else {
-    //         messageElement.innerHTML += "<br>" + result.attribute + " updated successfully!"
-    //     }
-    // });
     responseData.response.forEach(result => {
         if(result.success===false) {
             messageElement.innerHTML += "<br>" + result.error;
@@ -322,8 +271,6 @@ function collectConditions() {
 }
 
 async function selectionOnFactory(event){
-    // !!! not finished , adjust following the new UI
-    // to deal with arbitrary number of clauses
     event.preventDefault();
 
     const conds = collectConditions();
@@ -358,10 +305,6 @@ async function selectionOnFactory(event){
         console.error("Error in fetch:",err);
         message.textContent = "Network or server error!";
     }
-}
-
-async function resetSelectionTable(event){
-    // reset selection input to empty
 }
 
 
@@ -672,11 +615,6 @@ function createNewRows() {
 window.onload = function() {
     checkDbConnection();
     fetchTableData();
-    // document.getElementById("resetDemotable").addEventListener("click", resetDemotable);
-    // document.getElementById('insertProduct_Manufact2').addEventListener("submit",insertProductManufact2table);
-    // document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
-    // document.getElementById("countDemotable").addEventListener("click", countDemotable);
-
     document.getElementById('insertProduct_Manufact2').addEventListener("submit",insertProductManufact2table);
     document.getElementById('showPM2').addEventListener('click',() => {showTable("Product_Manufact2")});
     document.getElementById("showFarm").addEventListener('click',() => {showTable("Farm")});
@@ -696,6 +634,5 @@ window.onload = function() {
 // General function to refresh the displayed table data. 
 // You can invoke this after any table-modifying operation to keep consistency.
 function fetchTableData() {
-    fetchAndDisplayUsers();
     fetchAndDisplayOrders();
 }
