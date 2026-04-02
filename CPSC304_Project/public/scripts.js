@@ -545,9 +545,21 @@ async function addConditionToContainer(event) {
     container.appendChild(newRows);
 }
 
-let conditionCount = 0;
+async function resetSelectionTable() {
+    const tableElement = document.getElementById("selectionTableDisplay");
+    const tableBody = tableElement.querySelector('tbody');
+    tableBody.innerHTML='';
+
+    allInputs.forEach(el => {
+        if (el.tagName === "SELECT") {
+            el.selectedIndex = 0;
+        } else if (el.tagName === "INPUT") {
+            el.value = "";
+        }
+    });
+}
+
 function createNewRows() {
-    conditionCount++;
 
     const div = document.createElement('div');
     div.className="condition";
@@ -557,7 +569,6 @@ function createNewRows() {
 
     const attri = document.createElement('select');
     attri.className = "attribute";
-    attri.id = `attri_${conditionCount}`;
     attrilabel.setAttribute("for", attri.id);
     attri.innerHTML = `<option value="">-- Select Attribute --</option>
                     <option value="Name"> Name </option>
@@ -572,7 +583,6 @@ function createNewRows() {
 
     const opr = document.createElement('select');
     opr.className = "operator";
-    opr.id = `opr_${conditionCount}`
     oprlabel.setAttribute("for", opr.id);
     opr.innerHTML =  `<option value="">-- Operator --</option>
                     <option value="=">=</option>
@@ -585,7 +595,6 @@ function createNewRows() {
     const val = document.createElement("input");
     val.className = "value";
     val.type = "text";
-    val.id = `val_${conditionCount}`;
     val.placeholder = "Enter value";
     val.required = true;
     vallabel.setAttribute("for", val.id);
@@ -633,7 +642,7 @@ window.onload = function() {
     document.getElementById("showHighestCattleYield").addEventListener("click", showHighestAvgCattle);
     document.getElementById("showBrandsAllType").addEventListener("click", showBrandsAllDairy);
     document.getElementById("deleteFarmForm").addEventListener("submit",deleteFromFarm);
-    document.getElementById("selectionForm").addEventListener("submit",selectionOnFactory);//*
+    document.getElementById("selectionForm").addEventListener("submit",selectionOnFactory);
     document.getElementById("selectionForm").addEventListener("reset",resetSelectionTable);//*
     document.getElementById("addCondition").addEventListener("click",addConditionToContainer);
     document.getElementById("displayMarketbn").addEventListener("click",aggregateHavingBadMarket);
