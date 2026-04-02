@@ -293,37 +293,59 @@ async function deleteFromFarm(event) {
     }
 }
 
+function collectConditions() {
+    const conds = [];
+    const con = document.querySelectorAll("#conditionsContainer .condition");
+
+    con.forEach(div => {
+        const attri = div.querySelector(".attribute").value;
+        const opr = div.querySelector(".operator").value;
+        const value = div.querySelector(".value").value;
+        const andor = div.querySelector(".logic").value;
+
+        conds.push({ attri,opr,value,andor });
+    });
+
+    return conds;
+}
+
 async function selectionOnFactory(event){
     // !!! not finished , adjust following the new UI
     // to deal with arbitrary number of clauses
     event.preventDefault();
 
-    const attr = document.getElementById("SelectionAttribute").value;
-    const opr = document.getElementById("SelectOperator").value;
-    const val = document.getElementById("val").value;
-
-    if (!attr || !opr) {
-        alert("Please choose an attribute and an operator!");
-        return;
-    }
-
+    const conds = collectConditions();
+    const message = document.getElementById("SelectionMsg");
     const tableElement = document.getElementById("selectionTableDisplay");
     const tableBody = tableElement.querySelector("tbody");
-    const tableHead = tableElement.querySelector("thead");
+    tableBody.innerHTML='';
 
-    const response = await fetch('/select-from-factory', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            attr: attr,
-            opr: opr,
-            val: val,
+    try {
+        const response = await fetch('/select-on-factory',{
+            method: 'POST',
+            headers: {
+                'Content-Type':'application/json'
+            },
+            body: JSON.stringify({
+                conds
+            })
+        });
+
+        const responseData = await response.json();
+        if (!response.success) {
+            message.textContent="Error:"+responseData.message;
+            return;
+        }
+
+        responseData.data.forEach(row => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td><td>${row[4]}</td>}`;
+            tableBody.appendChild(tr);
         })
-    })
-
-    const responseData = response.json();
+    } catch (err) {
+        console.error("Error in fetch:",err);
+        message.textContent = "Network or server error!";
+    }
 }
 
 async function resetSelectionTable(event){
@@ -466,7 +488,6 @@ async function aggregateGroupBy() {
 }
 
 async function aggregateHavingBadMarket() {
-    console.log("FUNCTION CALLED");
     const message = document.getElementById("FindingResultMsg");
     const tableElement = document.getElementById("badMarket");
     const tableBody = tableElement.querySelector("tbody");
@@ -535,6 +556,7 @@ function createNewRows() {
     attrilabel.textContent="Attribute:";
 
     const attri = document.createElement('select');
+    attri.className = "attribute";
     attri.id = `attri_${conditionCount}`;
     attrilabel.setAttribute("for", attri.id);
     attri.innerHTML = `<option value="">-- Select Attribute --</option>
@@ -549,8 +571,9 @@ function createNewRows() {
     oprlabel.textContent = "Operator:";
 
     const opr = document.createElement('select');
+    attri.className = "operator";
     opr.id = `opr_${conditionCount}`
-     oprlabel.setAttribute("for", opr.id);
+    oprlabel.setAttribute("for", opr.id);
     opr.innerHTML =  `<option value="">-- Operator --</option>
                     <option value="=">=</option>
                     <option value=">">&gt;</option>
@@ -560,6 +583,7 @@ function createNewRows() {
     const vallabel = document.createElement('label');
     vallabel.textContent="Value:";
     const val = document.createElement("input");
+    val.className = "value";
     val.type = "text";
     val.id = `val_${conditionCount}`;
     val.placeholder = "Enter value";

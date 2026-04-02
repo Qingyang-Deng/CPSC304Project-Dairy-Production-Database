@@ -81,13 +81,23 @@ router.post('/project-market-table', async (req, res) => {
     }
 });
 
+router.post("/select-on-factory", async(req,res) => {
+    try {
+        const data = await appService.selectFactory(req.body);
+        res.json({success: true,data});
+    } catch(err) {
+        console.error("Error in router",err.message);
+        res.status(500).json({success:false,message:err.message});
+    }
+})
+
 router.post("/aggregate-dairy", async(req,res)=> {
     try {
         const data = await appService.countDairyCattle();
         res.json({success:true,data});
     } catch(err) {
         console.error("Error in router",err.message);
-        res.status(500).json({success:false, message:err.message})
+        res.status(500).json({success:false, message:err.message});
     }
 })
 

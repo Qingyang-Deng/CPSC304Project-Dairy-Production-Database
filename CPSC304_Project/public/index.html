@@ -120,6 +120,11 @@
     <h2>Selection on the Factory Table</h2>
     <table id="selectionTableDisplay" border="1">
         <thead>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Brand</th>
+            <th>MilkSterilizationMethod</th>
+            <th>NumberOfMachine</th>
         </thead>
         <tbody>
         </tbody>
@@ -131,7 +136,7 @@
         <div id="conditionsContainer">
             <div class="condition">
                 <label>Attribute:</label>
-                <select id="SelectionAttribute">
+                <select class="attribute">
                     <option value="">-- Select Attribute --</option>
                     <option value="Name"> Name </option>
                     <option value="Location"> Location </option>
@@ -141,7 +146,7 @@
                 </select>
 
                 <label>Operator:</label>
-                <select id="SelectOperator">
+                <select class = "operator">
                     <option value="">-- Operator --</option>
                     <option value="=">=</option>
                     <option value=">">&gt;</option>
@@ -149,7 +154,7 @@
                 </select>
 
                 <label>Value:</label>
-                <input type="text" id="val" placeholder="Enter value" required>
+                <input class="value" type="text" id="val" placeholder="Enter value" required>
 
                 <select class="logic">
                     <option value="AND">AND</option>
@@ -161,7 +166,7 @@
         <button type="reset">Reset</button>
         <button type="submit">Result</button>
     </form>
-
+    <div id="SelectionMsg"></div>
     <br><hr><br> <!-- ========================================================================= -->
 
     <h2>Delete on Farm Table</h2>
