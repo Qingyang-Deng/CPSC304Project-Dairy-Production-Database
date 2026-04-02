@@ -198,11 +198,18 @@ async function updateOrderTable(event) {
         messageElement.innerHTML = "";
     }
 
+    // responseData.response.forEach(result => {
+    //     if(result.success===false && result.error==="") {
+    //         messageElement.innerHTML += "<br>" + result.attribute + " not updated!";
+    //     } else if (result.success===false && result.error) {
+    //         messageElement.innerHTML += "<br>Error in updating "+result.attribute+" with error message: " + result.error;
+    //     } else {
+    //         messageElement.innerHTML += "<br>" + result.attribute + " updated successfully!"
+    //     }
+    // });
     responseData.response.forEach(result => {
-        if(result.success===false && result.error==="") {
-            messageElement.innerHTML += "<br>" + result.attribute + " not updated!";
-        } else if (result.success===false && result.error) {
-            messageElement.innerHTML += "<br>Error in updating "+result.attribute+" with error message: " + result.error;
+        if(result.success===false) {
+            messageElement.innerHTML += "<br>" + result.error;
         } else {
             messageElement.innerHTML += "<br>" + result.attribute + " updated successfully!"
         }
