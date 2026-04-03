@@ -394,7 +394,6 @@ module.exports = {
     testOracleConnection,
     displayOrderTable,
     insertPM2table, 
-    updateNameDemotable, 
     updateOrderTable,
     projectMarketTable,
     joinLabs,
