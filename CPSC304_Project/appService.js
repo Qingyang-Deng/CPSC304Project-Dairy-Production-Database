@@ -269,7 +269,7 @@ async function updateOrderHelper(key, attriName, newValue) {
 
 async function showHighAvgYieldCattle() {
     return await withOracleDB(async (connection) => {
-        const result = await connection.execute('SELECT ID, avg(yield) FROM Milk_Produce_IsSendTo2 GROUP BY ID HAVING avg(yield) >= (SELECT avg(Avg_yield) FROM Avg_yield_each_cattle)');
+        const result = await connection.execute('SELECT ID, avg(yield) FROM Milk_Produce_IsSendTo2 GROUP BY ID HAVING avg(yield) > (SELECT avg(Avg_yield) FROM Avg_yield_each_cattle)');
         return result.rows;
     }).catch(() => {
         return [];
