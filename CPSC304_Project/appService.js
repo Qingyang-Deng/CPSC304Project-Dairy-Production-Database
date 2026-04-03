@@ -67,7 +67,7 @@ async function withOracleDB(action) {
 
 // ----------------------------------------------------------
 // Core functions for database operations
-// Modify these functions, especially the SQL queries, based on your project's requirements and design.
+// Functions are based on the CPSC304_NODE_PROJECT
 async function testOracleConnection() {
     return await withOracleDB(async (connection) => {
         return true;
@@ -99,7 +99,6 @@ async function insertPM2table(dop,prod,ed) {
             {dop:dop,prod:prod,ed:ed},
             { autoCommit: true }
         );
-        //return result.rowsAffected && result.rowsAffected > 0;
         return {success: true};
         } catch(err) {
             console.error(err);
@@ -134,20 +133,6 @@ async function deleteFarm(l,n) {
             console.error(err.message);
             return {success: false, error: "Database error"};
         }
-    });
-}
-
-async function updateNameDemotable(oldName, newName) {
-    return await withOracleDB(async (connection) => {
-        const result = await connection.execute(
-            `UPDATE DEMOTABLE SET name=:newName where name=:oldName`,
-            [newName, oldName],
-            { autoCommit: true }
-        );
-
-        return result.rowsAffected && result.rowsAffected > 0;
-    }).catch(() => {
-        return false;
     });
 }
 
@@ -354,7 +339,7 @@ async function projectMarketTable(attributesToProject) {
     let response = {};
 
     if(attributesToProject.length===0) {
-        response = {error:"Please select an attribute to project"};
+        response = {error:"Please select an column to project"};
         return response;
     }
     

@@ -1,16 +1,4 @@
-/*
- * These functions below are for various webpage functionalities. 
- * Each function serves to process data on the frontend:
- *      - Before sending requests to the backend.
- *      - After receiving responses from the backend.
- * 
- * To tailor them to your specific needs,
- * adjust or expand these functions to match both your 
- *   backend endpoints 
- * and 
- *   HTML structure.
- * 
- */
+// Functions are based on the CPSC304_NODE_PROJECT
 
 // This function checks the database connection and updates its status on the frontend.
 async function checkDbConnection() {
@@ -205,22 +193,22 @@ async function projectMarketTable(event) {
         message.innerHTML=error;
         return;
     } else {
-        message.innerHTML="Projection successfully done!";
-    }
-
-    const thead = tableHead.insertRow();
-    marketAttris.forEach((obj) => {
+        const thead = tableHead.insertRow();
+        marketAttris.forEach((obj) => {
         const cell = thead.insertCell();
         cell.textContent = obj.name;
     });
 
-    marketContent.forEach(user => {
+        marketContent.forEach(user => {
         const row = tableBody.insertRow();
         user.forEach((field, index) => {
             const cell = row.insertCell(index);
             cell.textContent = field;
         });
     });
+
+        message.innerHTML="Projection successfully done!";
+    }
 
 }
 
