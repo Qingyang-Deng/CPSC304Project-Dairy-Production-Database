@@ -277,7 +277,7 @@ async function showHighAvgYieldCattle() {
 }
 
 async function showTable(tname) {
-    const allowedTables = ["Factory", "Farm"];
+    const allowedTables = ["Product_Manufact2", "Farm"];
 
     if (!allowedTables.includes(tname)) {
         throw new Error("Invalid table name");
